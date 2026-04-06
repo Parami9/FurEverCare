@@ -1,0 +1,191 @@
+/* ============================================================
+   FurEverCare — Global Stylesheet
+   ============================================================ */
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+  --primary:      #2e7d32;
+  --primary-dark: #1b5e20;
+  --primary-light:#66bb6a;
+  --accent:       #ff8f00;
+  --bg-light:     #f4faf4;
+  --text-dark:    #1a1a1a;
+  --card-shadow:  0 2px 12px rgba(0,0,0,.08);
+  --radius:       12px;
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+/* ── Navbar ────────────────────────────────────────────────── */
+.navbar-brand span { color: var(--accent); }
+.navbar-furev { background: var(--primary-dark) !important; }
+.navbar-furev .nav-link { color: rgba(255,255,255,.85) !important; }
+.navbar-furev .nav-link:hover,
+.navbar-furev .nav-link.active { color: #fff !important; }
+
+/* ── Sidebar (dashboard) ───────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  width: 220px;
+  height: calc(100vh - 56px);
+  background: var(--primary-dark);
+  overflow-y: auto;
+  z-index: 100;
+  transition: transform .3s;
+}
+.sidebar .nav-link {
+  color: rgba(255,255,255,.8);
+  padding: .65rem 1.25rem;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background: rgba(255,255,255,.15);
+  color: #fff;
+}
+.sidebar .nav-link i { width: 20px; text-align: center; }
+
+.main-content {
+  margin-left: 220px;
+  padding: 1.5rem;
+  min-height: calc(100vh - 56px);
+}
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.card {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+.card-header {
+  border-radius: var(--radius) var(--radius) 0 0 !important;
+}
+
+/* ── Stat cards ────────────────────────────────────────────── */
+.stat-card {
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--card-shadow);
+}
+.stat-card .stat-icon {
+  font-size: 2.2rem;
+  opacity: .85;
+}
+.stat-card .stat-num  { font-size: 2rem; font-weight: 700; line-height: 1; }
+.stat-card .stat-label{ font-size: .85rem; opacity: .9; }
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn-outline-primary { color: var(--primary); border-color: var(--primary); }
+.btn-outline-primary:hover { background: var(--primary); border-color: var(--primary); }
+
+/* ── Badge colours ─────────────────────────────────────────── */
+.badge-pending   { background: #ff9800; color:#fff; }
+.badge-approved  { background: #2196f3; color:#fff; }
+.badge-confirmed { background: #2196f3; color:#fff; }
+.badge-completed { background: #4caf50; color:#fff; }
+.badge-cancelled { background: #f44336; color:#fff; }
+.badge-paid      { background: #4caf50; color:#fff; }
+.badge-failed    { background: #f44336; color:#fff; }
+.badge-refunded  { background: #9c27b0; color:#fff; }
+
+/* ── Landing hero ──────────────────────────────────────────── */
+.hero-section {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: #fff;
+  padding: 5rem 0 4rem;
+}
+.hero-section h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; }
+.hero-section .lead { font-size: 1.2rem; opacity: .9; }
+
+/* ── Feature icons ─────────────────────────────────────────── */
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 1rem;
+}
+
+/* ── Auth pages ────────────────────────────────────────────── */
+.auth-card {
+  max-width: 440px;
+  margin: 4rem auto;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+}
+.auth-logo { font-size: 2rem; font-weight: 800; color: var(--primary); }
+
+/* ── Tables ────────────────────────────────────────────────── */
+.table-hover tbody tr:hover { background: rgba(46,125,50,.06); }
+.table th { font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; }
+
+/* ── Toasts ────────────────────────────────────────────────── */
+#toastContainer {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.toast-msg {
+  padding: .75rem 1.25rem;
+  border-radius: 8px;
+  font-size: .9rem;
+  min-width: 260px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  animation: slideIn .25s ease;
+}
+.toast-success { background: #2e7d32; color:#fff; }
+.toast-error   { background: #c62828; color:#fff; }
+.toast-info    { background: #0277bd; color:#fff; }
+@keyframes slideIn {
+  from { opacity:0; transform: translateX(60px); }
+  to   { opacity:1; transform: translateX(0); }
+}
+
+/* ── Product cards ─────────────────────────────────────────── */
+.product-card { transition: transform .2s; }
+.product-card:hover { transform: translateY(-4px); }
+.product-card .price { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+.stock-badge { font-size: .78rem; }
+
+/* ── Responsive sidebar ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.show { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+}
+
+/* ── Page titles ───────────────────────────────────────────── */
+.page-title { font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 1.25rem; }
+
+/* ── Empty state ───────────────────────────────────────────── */
+.empty-state { text-align: center; padding: 3rem; color: #888; }
+.empty-state i { font-size: 3.5rem; margin-bottom: 1rem; opacity: .4; }

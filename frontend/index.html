@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurEverCare — Your Pet's Best Life</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- ── Navbar ──────────────────────────────────────────────── -->
+<nav class="navbar navbar-expand-lg navbar-furev sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-white fs-4" href="#">
+      <i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>Fur<span>Ever</span>Care
+    </a>
+    <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="pages/login.html">Login</a></li>
+        <li class="nav-item">
+          <a class="btn btn-warning btn-sm px-3 ms-2 fw-semibold" href="pages/register.html">Sign Up Free</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────── -->
+<section class="hero-section text-center">
+  <div class="container">
+    <div class="mb-3">
+      <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fs-6">
+        <i class="bi bi-stars me-1"></i>All-in-One Pet Care Platform
+      </span>
+    </div>
+    <h1 class="fw-bold mb-3">Give Your Pet the Care<br>They <em>Deserve</em></h1>
+    <p class="lead mb-4 mx-auto" style="max-width:560px">
+      Manage vet appointments, vaccinations, grooming, medical records, and more — all in one place.
+    </p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="pages/register.html" class="btn btn-warning btn-lg px-4 fw-semibold shadow">
+        <i class="bi bi-person-plus me-2"></i>Get Started Free
+      </a>
+      <a href="pages/login.html" class="btn btn-outline-light btn-lg px-4">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+      </a>
+    </div>
+    <!-- stats row -->
+    <div class="row justify-content-center mt-5 g-3">
+      <div class="col-6 col-md-3">
+        <div class="bg-white bg-opacity-10 rounded-3 p-3">
+          <div class="fs-2 fw-bold">500+</div><small>Happy Pets</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bg-white bg-opacity-10 rounded-3 p-3">
+          <div class="fs-2 fw-bold">8</div><small>Core Modules</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bg-white bg-opacity-10 rounded-3 p-3">
+          <div class="fs-2 fw-bold">24/7</div><small>Records Access</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bg-white bg-opacity-10 rounded-3 p-3">
+          <div class="fs-2 fw-bold">100%</div><small>Free to Start</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features ────────────────────────────────────────────── -->
+<section id="features" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Everything Your Pet Needs</h2>
+      <p class="text-muted">One platform. Complete care.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-3">
+          <div class="feature-icon bg-success bg-opacity-10 text-success mx-auto">🐾</div>
+          <h6 class="fw-bold">Pet Profiles</h6>
+          <p class="text-muted small mb-0">Track every pet's info, breed, health notes, and history in one place.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-3">
+          <div class="feature-icon bg-primary bg-opacity-10 text-primary mx-auto">📅</div>
+          <h6 class="fw-bold">Appointments</h6>
+          <p class="text-muted small mb-0">Book, reschedule, or cancel vet visits with ease.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-3">
+          <div class="feature-icon bg-warning bg-opacity-10 text-warning mx-auto">💉</div>
+          <h6 class="fw-bold">Vaccinations</h6>
+          <p class="text-muted small mb-0">Never miss a vaccine. Reminders for upcoming due dates.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-3">
+          <div class="feature-icon bg-danger bg-opacity-10 text-danger mx-auto">🩺</div>
+          <h6 class="fw-bold">Medical Records</h6>
+          <p class="text-muted small mb-0">Full diagnosis and treatment history, always accessible.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-3">
+          <div class="feature-icon bg-info bg-opacity-10 text-info mx-auto">✂️</div>
+          <h6 class="fw-bold">Grooming & Boarding</h6>
+          <p class="text-muted small mb-0">Book grooming, boarding, training, or daycare sessions.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-3">
+          <div class="feature-icon bg-success bg-opacity-10 text-success mx-auto">💳</div>
+          <h6 class="fw-bold">Payments</h6>
+          <p class="text-muted small mb-0">Track invoices and pay via GCash, Maya, card, or cash.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-3">
+          <div class="feature-icon bg-warning bg-opacity-10 text-warning mx-auto">🛒</div>
+          <h6 class="fw-bold">Pet Shop</h6>
+          <p class="text-muted small mb-0">Browse and buy pet food, accessories, and health supplies.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-3">
+          <div class="feature-icon bg-secondary bg-opacity-10 text-secondary mx-auto">🔒</div>
+          <h6 class="fw-bold">Secure Access</h6>
+          <p class="text-muted small mb-0">Role-based access for pet owners and clinic admins.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Services ─────────────────────────────────────────────── -->
+<section id="services" class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Our Services</h2>
+      <p class="text-muted">Professional care at your fingertips</p>
+    </div>
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <ul class="list-unstyled">
+          <li class="d-flex gap-3 mb-3">
+            <span class="fs-3">💊</span>
+            <div><strong>Veterinary Consultations</strong><br><small class="text-muted">Schedule visits, track diagnosis, follow-up reminders.</small></div>
+          </li>
+          <li class="d-flex gap-3 mb-3">
+            <span class="fs-3">🛁</span>
+            <div><strong>Grooming & Spa</strong><br><small class="text-muted">Professional grooming sessions tailored for your pet.</small></div>
+          </li>
+          <li class="d-flex gap-3 mb-3">
+            <span class="fs-3">🏠</span>
+            <div><strong>Pet Boarding</strong><br><small class="text-muted">Safe and comfortable boarding while you're away.</small></div>
+          </li>
+          <li class="d-flex gap-3 mb-3">
+            <span class="fs-3">🎾</span>
+            <div><strong>Training & Daycare</strong><br><small class="text-muted">Socialization and training programs for your furry friend.</small></div>
+          </li>
+        </ul>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div style="font-size:8rem">🐶🐱🐰</div>
+        <p class="text-muted mt-3">Dogs, Cats, Rabbits and more — all breeds welcome!</p>
+        <a href="pages/register.html" class="btn btn-primary btn-lg px-5 mt-2">Register Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────── -->
+<footer class="py-4" style="background:var(--primary-dark); color:rgba(255,255,255,.8)">
+  <div class="container text-center">
+    <div class="fw-bold fs-5 mb-1 text-white">
+      <i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>FurEverCare
+    </div>
+    <small>© 2026 FurEverCare. All rights reserved. Made with ❤️ for pets.</small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Redirect logged-in users to dashboard
+  const tok = localStorage.getItem('token');
+  const usr = JSON.parse(localStorage.getItem('user') || 'null');
+  if (tok && usr) {
+    const dest = usr.role === 'admin' ? 'pages/admin.html' : 'pages/dashboard.html';
+    window.location.href = dest;
+  }
+</script>
+</body>
+</html>

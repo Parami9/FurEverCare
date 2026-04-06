@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pet Shop — FurEverCare</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+</head>
+<body>
+<nav class="navbar navbar-furev sticky-top px-3" style="height:56px">
+  <button class="btn btn-sm text-white d-lg-none me-2" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+  <a class="navbar-brand fw-bold text-white" href="#"><i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>Fur<span style="color:#ff8f00">Ever</span>Care</a>
+  <div class="ms-auto d-flex gap-2 align-items-center">
+    <button class="btn btn-sm btn-outline-warning position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+      <i class="bi bi-cart3"></i>
+      <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="cartBadge">0</span>
+    </button>
+    <button class="btn btn-sm btn-danger" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar" id="sidebar">
+    <ul class="nav flex-column pt-2">
+      <li><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+      <li><a class="nav-link" href="pets.html"><i class="bi bi-heart"></i> My Pets</a></li>
+      <li><a class="nav-link" href="appointments.html"><i class="bi bi-calendar-check"></i> Appointments</a></li>
+      <li><a class="nav-link" href="treatments.html"><i class="bi bi-clipboard2-pulse"></i> Medical Records</a></li>
+      <li><a class="nav-link" href="vaccinations.html"><i class="bi bi-shield-check"></i> Vaccinations</a></li>
+      <li><a class="nav-link" href="services.html"><i class="bi bi-scissors"></i> Grooming & Boarding</a></li>
+      <li><a class="nav-link" href="payments.html"><i class="bi bi-credit-card"></i> Payments</a></li>
+      <li><a class="nav-link active" href="products.html"><i class="bi bi-shop"></i> Pet Shop</a></li>
+      <li><hr class="border-secondary my-1"/></li>
+      <li><a class="nav-link" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+    </ul>
+  </nav>
+  <main class="main-content flex-grow-1">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="page-title mb-0"><i class="bi bi-shop me-2"></i>Pet Shop</div>
+      <!-- Filter -->
+      <select id="catFilter" class="form-select form-select-sm w-auto" onchange="filterProducts()">
+        <option value="">All Categories</option>
+        <option>Dog Food</option><option>Cat Food</option>
+        <option>Grooming</option><option>Health</option>
+        <option>Cat Supplies</option><option>Accessories</option>
+      </select>
+    </div>
+    <div class="row g-3" id="shopGrid">
+      <div class="col-12 text-center py-5 text-muted">Loading products…</div>
+    </div>
+  </main>
+</div>
+
+<!-- Cart / Buy Modal -->
+<div class="modal fade" id="cartModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--primary);color:#fff">
+        <h5 class="modal-title"><i class="bi bi-cart3 me-2"></i>Order Summary</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="cartBody">Cart is empty.</div>
+      <div class="modal-footer d-flex justify-content-between">
+        <span class="fw-bold" id="cartTotal"></span>
+        <div>
+          <button class="btn btn-secondary me-2" onclick="clearCart()">Clear</button>
+          <button class="btn btn-success" onclick="checkout()"><i class="bi bi-bag-check me-1"></i>Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  requireAuth();
+  document.getElementById('sidebarToggle').onclick = () => document.getElementById('sidebar').classList.toggle('show');
+
+  let products = [], cart = {};
+
+  async function load() {
+    try {
+      products = await apiGet('/products');
+      renderShop(products);
+    } catch(err) { showToast(err.message,'error'); }
+  }
+
+  function filterProducts() {
+    const cat = document.getElementById('catFilter').value;
+    renderShop(cat ? products.filter(p => p.category === cat) : products);
+  }
+
+  function renderShop(list) {
+    const grid = document.getElementById('shopGrid');
+    if (!list.length) {
+      grid.innerHTML = '<div class="col-12"><div class="empty-state"><i class="bi bi-shop"></i><p>No products found.</p></div></div>';
+      return;
+    }
+    grid.innerHTML = list.map(p => `
+      <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="card h-100 product-card">
+          <div class="card-body">
+            <div class="text-center mb-2" style="font-size:3rem">${categoryEmoji(p.category)}</div>
+            <h6 class="fw-semibold">${p.name}</h6>
+            <p class="text-muted small mb-2">${p.description || ''}</p>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="price">${fmtPeso(p.price)}</span>
+              <span class="badge ${p.stock > 10 ? 'bg-success' : p.stock > 0 ? 'bg-warning text-dark' : 'bg-danger'} stock-badge">
+                ${p.stock > 0 ? p.stock + ' in stock' : 'Out of stock'}
+              </span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="number" id="qty_${p.id}" class="form-control form-control-sm" value="1" min="1" max="${p.stock}" style="width:65px"/>
+              <button class="btn btn-primary btn-sm flex-fill" onclick="addToCart(${p.id})" ${p.stock === 0 ? 'disabled' : ''}>
+                <i class="bi bi-cart-plus me-1"></i>Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function categoryEmoji(c) {
+    const m = { 'dog food':'🥩','cat food':'🐟','grooming':'🛁','health':'💊','cat supplies':'🪣','accessories':'🎾' };
+    return m[(c||'').toLowerCase()] || '📦';
+  }
+
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const qty = parseInt(document.getElementById('qty_' + id)?.value) || 1;
+    if (!product || qty < 1) return;
+    cart[id] = { product, qty: (cart[id]?.qty || 0) + qty };
+    updateCartBadge();
+    showToast(product.name + ' added to cart!', 'success');
+  }
+
+  function updateCartBadge() {
+    const total = Object.values(cart).reduce((s,i) => s + i.qty, 0);
+    const badge = document.getElementById('cartBadge');
+    badge.textContent = total;
+    badge.classList.toggle('d-none', total === 0);
+  }
+
+  function renderCart() {
+    const items = Object.values(cart);
+    if (!items.length) {
+      document.getElementById('cartBody').innerHTML = '<p class="text-muted text-center py-3">Your cart is empty.</p>';
+      document.getElementById('cartTotal').textContent = '';
+      return;
+    }
+    let total = 0;
+    document.getElementById('cartBody').innerHTML = `
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Item</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody>
+          ${items.map(({product, qty}) => {
+            const sub = parseFloat(product.price) * qty; total += sub;
+            return `<tr>
+              <td>${product.name}</td><td>${qty} ${product.unit}</td>
+              <td>${fmtPeso(sub)}</td>
+              <td><button class="btn btn-xs btn-sm btn-outline-danger" onclick="removeFromCart(${product.id})"><i class="bi bi-trash"></i></button></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>`;
+    document.getElementById('cartTotal').innerHTML = `Total: <span class="text-success">${fmtPeso(total)}</span>`;
+  }
+
+  function removeFromCart(id) { delete cart[id]; updateCartBadge(); renderCart(); }
+  function clearCart() { cart = {}; updateCartBadge(); renderCart(); }
+
+  document.getElementById('cartModal').addEventListener('show.bs.modal', renderCart);
+
+  async function checkout() {
+    const items = Object.values(cart);
+    if (!items.length) { showToast('Cart is empty.','error'); return; }
+    try {
+      for (const {product, qty} of items) {
+        await apiPost('/products/' + product.id + '/buy', { quantity: qty });
+      }
+      showToast('Order placed! Check Payments to complete.', 'success');
+      clearCart();
+      bootstrap.Modal.getInstance(document.getElementById('cartModal')).hide();
+    } catch(err) { showToast(err.message,'error'); }
+  }
+
+  load();
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Appointments — FurEverCare Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+</head>
+<body>
+<nav class="navbar navbar-furev sticky-top px-3" style="height:56px">
+  <button class="btn btn-sm text-white d-lg-none me-2" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+  <a class="navbar-brand fw-bold text-white" href="#"><i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>Fur<span style="color:#ff8f00">Ever</span>Care</a>
+  <span class="badge bg-warning text-dark ms-2">ADMIN</span>
+  <div class="ms-auto"><button class="btn btn-sm btn-danger" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button></div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar" id="sidebar">
+    <ul class="nav flex-column pt-2">
+      <li><a class="nav-link" href="admin.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+      <li><a class="nav-link" href="admin-users.html"><i class="bi bi-people"></i> Users</a></li>
+      <li><a class="nav-link" href="admin-pets.html"><i class="bi bi-heart"></i> All Pets</a></li>
+      <li><a class="nav-link active" href="admin-appointments.html"><i class="bi bi-calendar-check"></i> Appointments</a></li>
+      <li><a class="nav-link" href="admin-treatments.html"><i class="bi bi-clipboard2-pulse"></i> Treatments</a></li>
+      <li><a class="nav-link" href="admin-vaccinations.html"><i class="bi bi-shield-check"></i> Vaccinations</a></li>
+      <li><a class="nav-link" href="admin-services.html"><i class="bi bi-scissors"></i> Services</a></li>
+      <li><a class="nav-link" href="admin-payments.html"><i class="bi bi-credit-card"></i> Payments</a></li>
+      <li><a class="nav-link" href="admin-products.html"><i class="bi bi-shop"></i> Inventory</a></li>
+      <li><hr class="border-secondary my-1"/></li>
+      <li><a class="nav-link" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+    </ul>
+  </nav>
+  <main class="main-content flex-grow-1">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="page-title mb-0"><i class="bi bi-calendar-check me-2"></i>All Appointments</div>
+      <select id="statusFilter" class="form-select form-select-sm w-auto" onchange="filter()">
+        <option value="">All Statuses</option>
+        <option>pending</option><option>approved</option><option>completed</option><option>cancelled</option>
+      </select>
+    </div>
+    <div class="card">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr><th>ID</th><th>Owner</th><th>Pet</th><th>Date</th><th>Time</th><th>Reason</th><th>Vet</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="apptTable"><tr><td colspan="9" class="text-center py-4 text-muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Update Status Modal -->
+<div class="modal fade" id="statusModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--primary);color:#fff">
+        <h5 class="modal-title">Update Appointment</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="apptId"/>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Status</label>
+          <select id="apptStatus" class="form-select">
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Vet Name</label>
+          <input type="text" id="apptVet" class="form-control" placeholder="Assigned veterinarian"/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Admin Notes</label>
+          <textarea id="apptNotes" class="form-control" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" onclick="updateAppt()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  requireAdmin();
+  document.getElementById('sidebarToggle').onclick = () => document.getElementById('sidebar').classList.toggle('show');
+  let appointments = [];
+
+  async function load() {
+    try {
+      appointments = await apiGet('/appointments');
+      filter();
+    } catch(err) { showToast(err.message,'error'); }
+  }
+
+  function filter() {
+    const f = document.getElementById('statusFilter').value;
+    renderTable(f ? appointments.filter(a => a.status === f) : appointments);
+  }
+
+  function renderTable(list) {
+    const tbody = document.getElementById('apptTable');
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">No appointments found.</td></tr>'; return;
+    }
+    tbody.innerHTML = list.map(a => `
+      <tr>
+        <td>${a.id}</td>
+        <td>${a.owner_name || '—'}</td>
+        <td>${a.pet_name || '—'}</td>
+        <td>${fmtDate(a.appointment_date)}</td>
+        <td>${a.appointment_time?.slice(0,5) || '—'}</td>
+        <td><small>${a.reason?.substring(0,40) || '—'}${a.reason?.length > 40 ? '…' : ''}</small></td>
+        <td>${a.vet_name || '<span class="text-warning">Unassigned</span>'}</td>
+        <td>${statusBadge(a.status)}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-primary me-1" onclick="openEdit(${a.id})"><i class="bi bi-pencil"></i></button>
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteAppt(${a.id})"><i class="bi bi-trash"></i></button>
+        </td>
+      </tr>`).join('');
+  }
+
+  function openEdit(id) {
+    const a = appointments.find(x => x.id === id);
+    if (!a) return;
+    document.getElementById('apptId').value     = a.id;
+    document.getElementById('apptStatus').value = a.status;
+    document.getElementById('apptVet').value    = a.vet_name || '';
+    document.getElementById('apptNotes').value  = a.notes || '';
+    new bootstrap.Modal(document.getElementById('statusModal')).show();
+  }
+
+  async function updateAppt() {
+    const id = document.getElementById('apptId').value;
+    try {
+      await apiPut('/appointments/' + id, {
+        status:   document.getElementById('apptStatus').value,
+        vet_name: document.getElementById('apptVet').value.trim() || null,
+        notes:    document.getElementById('apptNotes').value.trim() || null
+      });
+      showToast('Appointment updated!','success');
+      bootstrap.Modal.getInstance(document.getElementById('statusModal')).hide();
+      load();
+    } catch(err) { showToast(err.message,'error'); }
+  }
+
+  async function deleteAppt(id) {
+    if (!confirmAction('Delete this appointment?')) return;
+    try {
+      await apiDelete('/appointments/' + id);
+      showToast('Deleted.','success');
+      load();
+    } catch(err) { showToast(err.message,'error'); }
+  }
+
+  load();
+</script>
+</body>
+</html>

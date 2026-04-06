@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — FurEverCare</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar navbar-furev sticky-top px-3" style="height:56px">
+  <button class="btn btn-sm text-white d-lg-none me-2" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+  <a class="navbar-brand fw-bold text-white" href="#">
+    <i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>Fur<span style="color:#ff8f00">Ever</span>Care
+    <span class="badge bg-warning text-dark ms-2 small">Admin</span>
+  </a>
+  <div class="ms-auto d-flex align-items-center gap-2">
+    <span class="text-white small d-none d-md-block" id="welcomeUser"></span>
+    <button class="btn btn-sm btn-danger" onclick="logout()"><i class="bi bi-box-arrow-right me-1"></i>Logout</button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <nav class="sidebar" id="sidebar">
+    <ul class="nav flex-column pt-2">
+      <li><a class="nav-link active" href="admin.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+      <li><hr class="border-secondary my-1 mx-3"/></li>
+      <li><small class="text-white-50 px-3 py-1 d-block" style="font-size:.7rem;letter-spacing:.08em">MANAGEMENT</small></li>
+      <li><a class="nav-link" href="admin-users.html"><i class="bi bi-people"></i> Users</a></li>
+      <li><a class="nav-link" href="admin-pets.html"><i class="bi bi-heart"></i> All Pets</a></li>
+      <li><a class="nav-link" href="admin-appointments.html"><i class="bi bi-calendar-check"></i> Appointments</a></li>
+      <li><a class="nav-link" href="admin-treatments.html"><i class="bi bi-clipboard2-pulse"></i> Treatments</a></li>
+      <li><a class="nav-link" href="admin-vaccinations.html"><i class="bi bi-shield-check"></i> Vaccinations</a></li>
+      <li><a class="nav-link" href="admin-services.html"><i class="bi bi-scissors"></i> Services</a></li>
+      <li><a class="nav-link" href="admin-payments.html"><i class="bi bi-credit-card"></i> Payments</a></li>
+      <li><a class="nav-link" href="admin-products.html"><i class="bi bi-box-seam"></i> Inventory</a></li>
+      <li><hr class="border-secondary my-1"/></li>
+      <li><a class="nav-link text-danger-emphasis" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content flex-grow-1">
+    <div class="page-title"><i class="bi bi-speedometer2 me-2"></i>Admin Overview</div>
+
+    <!-- Stat Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-card" style="background:linear-gradient(135deg,#43a047,#1b5e20)">
+          <div><div class="stat-num" id="sUsers">—</div><div class="stat-label">Users</div></div>
+          <i class="bi bi-people stat-icon ms-auto"></i>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-card" style="background:linear-gradient(135deg,#26a69a,#004d40)">
+          <div><div class="stat-num" id="sPets">—</div><div class="stat-label">Pets</div></div>
+          <i class="bi bi-heart stat-icon ms-auto"></i>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-card" style="background:linear-gradient(135deg,#1e88e5,#0d47a1)">
+          <div><div class="stat-num" id="sAppts">—</div><div class="stat-label">Appointments</div></div>
+          <i class="bi bi-calendar-check stat-icon ms-auto"></i>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-card" style="background:linear-gradient(135deg,#fb8c00,#e65100)">
+          <div><div class="stat-num" id="sVaccs">—</div><div class="stat-label">Vaccinations</div></div>
+          <i class="bi bi-shield-check stat-icon ms-auto"></i>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-card" style="background:linear-gradient(135deg,#8e24aa,#4a148c)">
+          <div><div class="stat-num" id="sServices">—</div><div class="stat-label">Services</div></div>
+          <i class="bi bi-scissors stat-icon ms-auto"></i>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-card" style="background:linear-gradient(135deg,#e53935,#b71c1c)">
+          <div><div class="stat-num" id="sRevenue">—</div><div class="stat-label">Revenue (₱)</div></div>
+          <i class="bi bi-cash-coin stat-icon ms-auto"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <!-- Pending Appointments -->
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center"
+               style="background:var(--primary);color:#fff">
+            <span><i class="bi bi-clock me-2"></i>Pending Appointments</span>
+            <a href="admin-appointments.html" class="btn btn-sm btn-light">Manage</a>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light"><tr>
+                  <th>Owner</th><th>Pet</th><th>Date</th><th>Status</th>
+                </tr></thead>
+                <tbody id="pendingAppts"><tr><td colspan="4" class="text-center py-3 text-muted">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Vaccinations Due -->
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center"
+               style="background:#e65100;color:#fff">
+            <span><i class="bi bi-bell me-2"></i>Vaccination Reminders (30 days)</span>
+            <a href="admin-vaccinations.html" class="btn btn-sm btn-light">View All</a>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light"><tr>
+                  <th>Pet</th><th>Vaccine</th><th>Due Date</th><th>Owner</th>
+                </tr></thead>
+                <tbody id="vaccReminders"><tr><td colspan="4" class="text-center py-3 text-muted">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revenue Summary -->
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header" style="background:var(--primary);color:#fff">
+            <i class="bi bi-cash-stack me-2"></i>Payment Summary
+          </div>
+          <div class="card-body" id="paymentSummary">
+            <p class="text-muted text-center py-3">Loading…</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Low stock alert -->
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center"
+               style="background:#c62828;color:#fff">
+            <span><i class="bi bi-exclamation-triangle me-2"></i>Low Stock Alert</span>
+            <a href="admin-products.html" class="btn btn-sm btn-light">Manage</a>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light"><tr><th>Product</th><th>Category</th><th>Stock</th></tr></thead>
+                <tbody id="lowStockTable"><tr><td colspan="3" class="text-center py-3 text-muted">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  requireAuth(); requireAdmin();
+  document.getElementById('welcomeUser').textContent = 'Hi, ' + (getUser()?.name || '');
+  document.getElementById('sidebarToggle').onclick = () =>
+    document.getElementById('sidebar').classList.toggle('show');
+
+  async function loadAdmin() {
+    try {
+      const [users, pets, appts, vaccs, services, payments, products] = await Promise.all([
+        apiGet('/users'),
+        apiGet('/pets'),
+        apiGet('/appointments'),
+        apiGet('/vaccinations'),
+        apiGet('/services'),
+        apiGet('/payments'),
+        apiGet('/products/admin/all')
+      ]);
+
+      document.getElementById('sUsers').textContent    = users.length;
+      document.getElementById('sPets').textContent     = pets.length;
+      document.getElementById('sAppts').textContent    = appts.length;
+      document.getElementById('sVaccs').textContent    = vaccs.length;
+      document.getElementById('sServices').textContent = services.length;
+
+      const totalRevenue = payments.filter(p => p.status === 'paid').reduce((s,p) => s + parseFloat(p.amount), 0);
+      document.getElementById('sRevenue').textContent = totalRevenue.toLocaleString('en-PH', {maximumFractionDigits:0});
+
+      // Pending appointments
+      const pending = appts.filter(a => a.status === 'pending').slice(0, 5);
+      document.getElementById('pendingAppts').innerHTML = pending.length
+        ? pending.map(a => `<tr>
+            <td>${a.owner_name}</td><td>${a.pet_name}</td>
+            <td>${fmtDate(a.appointment_date)}</td><td>${statusBadge(a.status)}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="4" class="text-center py-3 text-muted">No pending appointments.</td></tr>';
+
+      // Vaccination reminders
+      const today = new Date(); const limit = new Date(); limit.setDate(today.getDate() + 30);
+      const dueVaccs = vaccs.filter(v => v.next_due_date
+        && new Date(v.next_due_date) >= today && new Date(v.next_due_date) <= limit)
+        .sort((a,b) => new Date(a.next_due_date) - new Date(b.next_due_date)).slice(0, 5);
+      document.getElementById('vaccReminders').innerHTML = dueVaccs.length
+        ? dueVaccs.map(v => `<tr>
+            <td>${v.pet_name}</td><td>${v.vaccine_name}</td>
+            <td class="text-warning fw-semibold">${fmtDate(v.next_due_date)}</td>
+            <td>${v.owner_name || '—'}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="4" class="text-center py-3 text-muted">No reminders in 30 days.</td></tr>';
+
+      // Payment summary
+      const paidAmt    = payments.filter(p => p.status === 'paid').reduce((s,p) => s + parseFloat(p.amount), 0);
+      const pendingAmt = payments.filter(p => p.status === 'pending').reduce((s,p) => s + parseFloat(p.amount), 0);
+      document.getElementById('paymentSummary').innerHTML = `
+        <div class="row text-center g-2">
+          <div class="col-4"><div class="fs-4 fw-bold text-success">${fmtPeso(paidAmt)}</div><small>Collected</small></div>
+          <div class="col-4"><div class="fs-4 fw-bold text-warning">${fmtPeso(pendingAmt)}</div><small>Pending</small></div>
+          <div class="col-4"><div class="fs-4 fw-bold text-primary">${payments.length}</div><small>Transactions</small></div>
+        </div>`;
+
+      // Low stock (≤ 10)
+      const lowStock = products.filter(p => p.stock <= 10).sort((a,b) => a.stock - b.stock).slice(0, 6);
+      document.getElementById('lowStockTable').innerHTML = lowStock.length
+        ? lowStock.map(p => `<tr>
+            <td>${p.name}</td><td><span class="badge bg-secondary">${p.category || '—'}</span></td>
+            <td><span class="fw-bold ${p.stock === 0 ? 'text-danger' : 'text-warning'}">${p.stock}</span></td>
+          </tr>`).join('')
+        : '<tr><td colspan="3" class="text-center py-3 text-success">All items in stock.</td></tr>';
+
+    } catch (err) {
+      showToast(err.message || 'Failed to load dashboard.', 'error');
+    }
+  }
+
+  loadAdmin();
+</script>
+</body>
+</html>

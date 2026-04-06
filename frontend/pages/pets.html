@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Pets — FurEverCare</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+</head>
+<body>
+<nav class="navbar navbar-furev sticky-top px-3" style="height:56px">
+  <button class="btn btn-sm text-white d-lg-none me-2" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+  <a class="navbar-brand fw-bold text-white" href="#"><i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>Fur<span style="color:#ff8f00">Ever</span>Care</a>
+  <div class="ms-auto d-flex gap-2">
+    <span class="text-white small d-none d-md-block" id="welcomeUser"></span>
+    <button class="btn btn-sm btn-danger" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar" id="sidebar">
+    <ul class="nav flex-column pt-2">
+      <li><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+      <li><a class="nav-link active" href="pets.html"><i class="bi bi-heart"></i> My Pets</a></li>
+      <li><a class="nav-link" href="appointments.html"><i class="bi bi-calendar-check"></i> Appointments</a></li>
+      <li><a class="nav-link" href="treatments.html"><i class="bi bi-clipboard2-pulse"></i> Medical Records</a></li>
+      <li><a class="nav-link" href="vaccinations.html"><i class="bi bi-shield-check"></i> Vaccinations</a></li>
+      <li><a class="nav-link" href="services.html"><i class="bi bi-scissors"></i> Grooming & Boarding</a></li>
+      <li><a class="nav-link" href="payments.html"><i class="bi bi-credit-card"></i> Payments</a></li>
+      <li><a class="nav-link" href="products.html"><i class="bi bi-shop"></i> Pet Shop</a></li>
+      <li><hr class="border-secondary my-1"/></li>
+      <li><a class="nav-link" href="profile.html"><i class="bi bi-person-gear"></i> My Profile</a></li>
+      <li><a class="nav-link" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+    </ul>
+  </nav>
+  <main class="main-content flex-grow-1">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="page-title mb-0"><i class="bi bi-heart me-2"></i>My Pets</div>
+      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#petModal" onclick="openAdd()">
+        <i class="bi bi-plus-circle me-1"></i>Add Pet
+      </button>
+    </div>
+
+    <div id="petsGrid" class="row g-3">
+      <div class="col-12 text-center py-5 text-muted">Loading pets…</div>
+    </div>
+  </main>
+</div>
+
+<!-- Pet Modal -->
+<div class="modal fade" id="petModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--primary);color:#fff">
+        <h5 class="modal-title" id="petModalTitle">Add Pet</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="petForm">
+          <input type="hidden" id="petId"/>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Pet Name <span class="text-danger">*</span></label>
+              <input type="text" id="petName" class="form-control" placeholder="e.g. Buddy" required/>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Species <span class="text-danger">*</span></label>
+              <select id="petSpecies" class="form-select" required>
+                <option value="">-- Select --</option>
+                <option>Dog</option><option>Cat</option><option>Rabbit</option>
+                <option>Bird</option><option>Fish</option><option>Hamster</option><option>Other</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Breed</label>
+              <input type="text" id="petBreed" class="form-control" placeholder="e.g. Labrador"/>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Age (years)</label>
+              <input type="number" id="petAge" class="form-control" min="0" max="99"/>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Weight (kg)</label>
+              <input type="number" id="petWeight" class="form-control" step="0.1" min="0"/>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Gender</label>
+              <select id="petGender" class="form-select">
+                <option>Unknown</option><option>Male</option><option>Female</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Color / Markings</label>
+              <input type="text" id="petColor" class="form-control" placeholder="e.g. Golden"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Health Notes</label>
+              <textarea id="petHealthNotes" class="form-control" rows="2" placeholder="Allergies, conditions, etc."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" id="savePetBtn" onclick="savePet()">Save Pet</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- View Pet Modal -->
+<div class="modal fade" id="viewPetModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--primary);color:#fff">
+        <h5 class="modal-title">Pet Details</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="viewPetBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  requireAuth();
+  const user = getUser();
+  if (user?.role === 'admin') window.location.href = 'admin-pets.html';
+  document.getElementById('welcomeUser').textContent = user?.name || '';
+  document.getElementById('sidebarToggle').onclick = () => document.getElementById('sidebar').classList.toggle('show');
+
+  let petsData = [];
+
+  async function loadPets() {
+    try {
+      petsData = await apiGet('/pets/my');
+      renderPets();
+    } catch (err) { showToast(err.message, 'error'); }
+  }
+
+  function renderPets() {
+    const grid = document.getElementById('petsGrid');
+    if (!petsData.length) {
+      grid.innerHTML = `<div class="col-12"><div class="empty-state"><i class="bi bi-heart"></i>
+        <p>You haven't added any pets yet.</p>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#petModal" onclick="openAdd()">Add Your First Pet</button>
+        </div></div>`;
+      return;
+    }
+    grid.innerHTML = petsData.map(p => `
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 product-card">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div style="font-size:3rem">${speciesEmoji(p.species)}</div>
+              <div>
+                <h5 class="mb-0 fw-bold">${p.name}</h5>
+                <small class="text-muted">${p.species}${p.breed ? ' · '+p.breed : ''}</small>
+              </div>
+            </div>
+            <ul class="list-unstyled small text-muted mb-3">
+              <li><i class="bi bi-gender-ambiguous me-1"></i>${p.gender || 'Unknown'}</li>
+              ${p.age != null ? `<li><i class="bi bi-calendar me-1"></i>${p.age} year(s) old</li>` : ''}
+              ${p.weight != null ? `<li><i class="bi bi-speedometer me-1"></i>${p.weight} kg</li>` : ''}
+              ${p.color ? `<li><i class="bi bi-palette me-1"></i>${p.color}</li>` : ''}
+            </ul>
+            ${p.health_notes ? `<p class="small text-muted border-top pt-2">${p.health_notes}</p>` : ''}
+          </div>
+          <div class="card-footer bg-transparent d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary flex-fill" onclick="viewPet(${p.id})">
+              <i class="bi bi-eye me-1"></i>View
+            </button>
+            <button class="btn btn-sm btn-primary flex-fill" onclick="openEdit(${p.id})">
+              <i class="bi bi-pencil me-1"></i>Edit
+            </button>
+            <button class="btn btn-sm btn-danger" onclick="deletePet(${p.id}, '${p.name}')">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function speciesEmoji(s) {
+    const m = { dog:'🐶', cat:'🐱', rabbit:'🐰', bird:'🐦', fish:'🐠', hamster:'🐹' };
+    return m[(s||'').toLowerCase()] || '🐾';
+  }
+
+  function openAdd() {
+    document.getElementById('petModalTitle').textContent = 'Add New Pet';
+    document.getElementById('petForm').reset();
+    document.getElementById('petId').value = '';
+  }
+
+  function openEdit(id) {
+    const p = petsData.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('petModalTitle').textContent = 'Edit Pet — ' + p.name;
+    document.getElementById('petId').value       = p.id;
+    document.getElementById('petName').value     = p.name;
+    document.getElementById('petSpecies').value  = p.species;
+    document.getElementById('petBreed').value    = p.breed || '';
+    document.getElementById('petAge').value      = p.age ?? '';
+    document.getElementById('petWeight').value   = p.weight ?? '';
+    document.getElementById('petGender').value   = p.gender || 'Unknown';
+    document.getElementById('petColor').value    = p.color || '';
+    document.getElementById('petHealthNotes').value = p.health_notes || '';
+    new bootstrap.Modal(document.getElementById('petModal')).show();
+  }
+
+  function viewPet(id) {
+    const p = petsData.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('viewPetBody').innerHTML = `
+      <div class="text-center mb-3" style="font-size:5rem">${speciesEmoji(p.species)}</div>
+      <table class="table table-sm">
+        <tr><th>Name</th><td>${p.name}</td></tr>
+        <tr><th>Species</th><td>${p.species}</td></tr>
+        <tr><th>Breed</th><td>${p.breed || '—'}</td></tr>
+        <tr><th>Age</th><td>${p.age != null ? p.age + ' year(s)' : '—'}</td></tr>
+        <tr><th>Weight</th><td>${p.weight != null ? p.weight + ' kg' : '—'}</td></tr>
+        <tr><th>Gender</th><td>${p.gender || '—'}</td></tr>
+        <tr><th>Color</th><td>${p.color || '—'}</td></tr>
+        <tr><th>Added</th><td>${fmtDate(p.created_at)}</td></tr>
+        ${p.health_notes ? `<tr><th>Health Notes</th><td>${p.health_notes}</td></tr>` : ''}
+      </table>`;
+    new bootstrap.Modal(document.getElementById('viewPetModal')).show();
+  }
+
+  async function savePet() {
+    const id = document.getElementById('petId').value;
+    const body = {
+      name:         document.getElementById('petName').value.trim(),
+      species:      document.getElementById('petSpecies').value,
+      breed:        document.getElementById('petBreed').value.trim() || null,
+      age:          document.getElementById('petAge').value || null,
+      weight:       document.getElementById('petWeight').value || null,
+      gender:       document.getElementById('petGender').value,
+      color:        document.getElementById('petColor').value.trim() || null,
+      health_notes: document.getElementById('petHealthNotes').value.trim() || null
+    };
+    if (!body.name || !body.species) { showToast('Name and species are required.', 'error'); return; }
+    const btn = document.getElementById('savePetBtn');
+    btn.disabled = true;
+    try {
+      if (id) {
+        await apiPut('/pets/' + id, body);
+        showToast('Pet updated!', 'success');
+      } else {
+        await apiPost('/pets', body);
+        showToast('Pet added!', 'success');
+      }
+      bootstrap.Modal.getInstance(document.getElementById('petModal')).hide();
+      loadPets();
+    } catch (err) {
+      showToast(err.message, 'error');
+    } finally { btn.disabled = false; }
+  }
+
+  async function deletePet(id, name) {
+    if (!confirmAction(`Delete pet "${name}"? This will also remove all related records.`)) return;
+    try {
+      await apiDelete('/pets/' + id);
+      showToast('Pet deleted.', 'success');
+      loadPets();
+    } catch (err) { showToast(err.message, 'error'); }
+  }
+
+  loadPets();
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payments — FurEverCare</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+</head>
+<body>
+<nav class="navbar navbar-furev sticky-top px-3" style="height:56px">
+  <button class="btn btn-sm text-white d-lg-none me-2" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+  <a class="navbar-brand fw-bold text-white" href="#"><i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>Fur<span style="color:#ff8f00">Ever</span>Care</a>
+  <div class="ms-auto"><button class="btn btn-sm btn-danger" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button></div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar" id="sidebar">
+    <ul class="nav flex-column pt-2">
+      <li><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+      <li><a class="nav-link" href="pets.html"><i class="bi bi-heart"></i> My Pets</a></li>
+      <li><a class="nav-link" href="appointments.html"><i class="bi bi-calendar-check"></i> Appointments</a></li>
+      <li><a class="nav-link" href="treatments.html"><i class="bi bi-clipboard2-pulse"></i> Medical Records</a></li>
+      <li><a class="nav-link" href="vaccinations.html"><i class="bi bi-shield-check"></i> Vaccinations</a></li>
+      <li><a class="nav-link" href="services.html"><i class="bi bi-scissors"></i> Grooming & Boarding</a></li>
+      <li><a class="nav-link active" href="payments.html"><i class="bi bi-credit-card"></i> Payments</a></li>
+      <li><a class="nav-link" href="products.html"><i class="bi bi-shop"></i> Pet Shop</a></li>
+      <li><hr class="border-secondary my-1"/></li>
+      <li><a class="nav-link" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+    </ul>
+  </nav>
+  <main class="main-content flex-grow-1">
+    <div class="page-title"><i class="bi bi-credit-card me-2"></i>My Payments</div>
+
+    <!-- Summary cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="stat-card" style="background:linear-gradient(135deg,#388e3c,#1b5e20)">
+          <div><div class="stat-num" id="totalPaid">—</div><div class="stat-label">Total Paid</div></div>
+          <i class="bi bi-check-circle stat-icon ms-auto"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card" style="background:linear-gradient(135deg,#f57c00,#e65100)">
+          <div><div class="stat-num" id="totalPending">—</div><div class="stat-label">Pending</div></div>
+          <i class="bi bi-hourglass-split stat-icon ms-auto"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card" style="background:linear-gradient(135deg,#1565c0,#0d47a1)">
+          <div><div class="stat-num" id="totalCount">—</div><div class="stat-label">Transactions</div></div>
+          <i class="bi bi-receipt stat-icon ms-auto"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light"><tr>
+              <th>Date</th><th>Type</th><th>Amount</th><th>Method</th><th>Status</th><th>Notes</th><th>Action</th>
+            </tr></thead>
+            <tbody id="payTable"><tr><td colspan="7" class="text-center py-4 text-muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Pay Modal -->
+<div class="modal fade" id="payModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--primary);color:#fff">
+        <h5 class="modal-title">Pay Invoice</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="payId"/>
+        <p class="text-muted small mb-3">Amount due: <strong id="payAmount" class="text-success fs-5"></strong></p>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Payment Method <span class="text-danger">*</span></label>
+          <select id="payMethod" class="form-select" required>
+            <option value="">-- Select --</option>
+            <option value="cash">Cash</option>
+            <option value="card">Credit/Debit Card</option>
+            <option value="gcash">GCash</option>
+            <option value="maya">Maya</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Transaction / Reference No.</label>
+          <input type="text" id="payTxn" class="form-control" placeholder="Optional for cash"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success" onclick="submitPayment()"><i class="bi bi-check-circle me-1"></i>Confirm Payment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  requireAuth();
+  document.getElementById('sidebarToggle').onclick = () => document.getElementById('sidebar').classList.toggle('show');
+  let payments = [];
+
+  async function load() {
+    try {
+      payments = await apiGet('/payments/my');
+      const tbody = document.getElementById('payTable');
+
+      const paid    = payments.filter(p => p.status === 'paid').reduce((s,p) => s + parseFloat(p.amount), 0);
+      const pending = payments.filter(p => p.status === 'pending').reduce((s,p) => s + parseFloat(p.amount), 0);
+      document.getElementById('totalPaid').textContent    = fmtPeso(paid);
+      document.getElementById('totalPending').textContent = fmtPeso(pending);
+      document.getElementById('totalCount').textContent   = payments.length;
+
+      if (!payments.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No payment records found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = payments.map(p => `
+        <tr>
+          <td>${p.payment_date ? fmtDateTime(p.payment_date) : fmtDate(p.created_at)}</td>
+          <td><span class="badge bg-secondary">${capitalize(p.reference_type)}</span></td>
+          <td class="fw-semibold">${fmtPeso(p.amount)}</td>
+          <td>${p.payment_method ? capitalize(p.payment_method) : '—'}</td>
+          <td>${statusBadge(p.status)}</td>
+          <td><small>${p.notes || '—'}</small></td>
+          <td>
+            ${p.status === 'pending' ? `
+              <button class="btn btn-sm btn-success" onclick="openPay(${p.id}, ${p.amount})">
+                <i class="bi bi-credit-card me-1"></i>Pay Now
+              </button>` : '<span class="text-muted small">—</span>'}
+          </td>
+        </tr>`).join('');
+    } catch(err) { showToast(err.message,'error'); }
+  }
+
+  function openPay(id, amount) {
+    document.getElementById('payId').value     = id;
+    document.getElementById('payAmount').textContent = fmtPeso(amount);
+    document.getElementById('payMethod').value = '';
+    document.getElementById('payTxn').value    = '';
+    new bootstrap.Modal(document.getElementById('payModal')).show();
+  }
+
+  async function submitPayment() {
+    const id     = document.getElementById('payId').value;
+    const method = document.getElementById('payMethod').value;
+    const txn    = document.getElementById('payTxn').value.trim() || null;
+    if (!method) { showToast('Please select a payment method.', 'error'); return; }
+    try {
+      await apiPatch('/payments/' + id + '/pay', { payment_method: method, transaction_id: txn });
+      showToast('Payment successful!', 'success');
+      bootstrap.Modal.getInstance(document.getElementById('payModal')).hide();
+      load();
+    } catch(err) { showToast(err.message,'error'); }
+  }
+
+  load();
+</script>
+</body>
+</html>

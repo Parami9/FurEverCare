@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payments — FurEverCare Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+</head>
+<body>
+<nav class="navbar navbar-furev sticky-top px-3" style="height:56px">
+  <button class="btn btn-sm text-white d-lg-none me-2" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+  <a class="navbar-brand fw-bold text-white" href="#"><i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>Fur<span style="color:#ff8f00">Ever</span>Care</a>
+  <span class="badge bg-warning text-dark ms-2">ADMIN</span>
+  <div class="ms-auto"><button class="btn btn-sm btn-danger" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button></div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar" id="sidebar">
+    <ul class="nav flex-column pt-2">
+      <li><a class="nav-link" href="admin.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+      <li><a class="nav-link" href="admin-users.html"><i class="bi bi-people"></i> Users</a></li>
+      <li><a class="nav-link" href="admin-pets.html"><i class="bi bi-heart"></i> All Pets</a></li>
+      <li><a class="nav-link" href="admin-appointments.html"><i class="bi bi-calendar-check"></i> Appointments</a></li>
+      <li><a class="nav-link" href="admin-treatments.html"><i class="bi bi-clipboard2-pulse"></i> Treatments</a></li>
+      <li><a class="nav-link" href="admin-vaccinations.html"><i class="bi bi-shield-check"></i> Vaccinations</a></li>
+      <li><a class="nav-link" href="admin-services.html"><i class="bi bi-scissors"></i> Services</a></li>
+      <li><a class="nav-link active" href="admin-payments.html"><i class="bi bi-credit-card"></i> Payments</a></li>
+      <li><a class="nav-link" href="admin-products.html"><i class="bi bi-shop"></i> Inventory</a></li>
+      <li><hr class="border-secondary my-1"/></li>
+      <li><a class="nav-link" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+    </ul>
+  </nav>
+  <main class="main-content flex-grow-1">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="page-title mb-0"><i class="bi bi-credit-card me-2"></i>All Payments</div>
+      <div class="d-flex gap-2">
+        <select id="statusFilter" class="form-select form-select-sm w-auto" onchange="filter()">
+          <option value="">All Statuses</option>
+          <option>pending</option><option>paid</option><option>failed</option><option>refunded</option>
+        </select>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addModal" onclick="openAdd()">
+          <i class="bi bi-plus-circle me-1"></i>Create Invoice
+        </button>
+      </div>
+    </div>
+
+    <!-- Revenue Summary -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="stat-card" style="background:linear-gradient(135deg,#388e3c,#1b5e20)">
+          <div><div class="stat-num" id="totalRevenue">—</div><div class="stat-label">Total Revenue</div></div>
+          <i class="bi bi-currency-dollar stat-icon ms-auto"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card" style="background:linear-gradient(135deg,#f57c00,#e65100)">
+          <div><div class="stat-num" id="totalPending">—</div><div class="stat-label">Outstanding</div></div>
+          <i class="bi bi-hourglass-split stat-icon ms-auto"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card" style="background:linear-gradient(135deg,#1565c0,#0d47a1)">
+          <div><div class="stat-num" id="totalTxns">—</div><div class="stat-label">Transactions</div></div>
+          <i class="bi bi-receipt stat-icon ms-auto"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr><th>ID</th><th>Owner</th><th>Type</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th><th>Txn Ref</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="payTable"><tr><td colspan="9" class="text-center py-4 text-muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Create Invoice Modal -->
+<div class="modal fade" id="addModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--primary);color:#fff">
+        <h5 class="modal-title">Create Invoice</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Owner ID <span class="text-danger">*</span></label>
+          <input type="number" id="invOwner" class="form-control" placeholder="User ID"/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Reference Type <span class="text-danger">*</span></label>
+          <select id="invRefType" class="form-select">
+            <option value="">-- Select --</option>
+            <option value="appointment">Appointment</option>
+            <option value="service">Service</option>
+            <option value="product">Product</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Reference ID <span class="text-danger">*</span></label>
+          <input type="number" id="invRefId" class="form-control" placeholder="Record ID"/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Amount (₱) <span class="text-danger">*</span></label>
+          <input type="number" id="invAmount" class="form-control" min="0" step="0.01"/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Notes</label>
+          <textarea id="invNotes" class="form-control" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" onclick="createInvoice()">Create Invoice</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  requireAdmin();
+  document.getElementById('sidebarToggle').onclick = () => document.getElementById('sidebar').classList.toggle('show');
+  let payments = [];
+
+  async function load() {
+    try {
+      payments = await apiGet('/payments');
+      const paid    = payments.filter(p => p.status === 'paid').reduce((s,p) => s + parseFloat(p.amount||0), 0);
+      const pending = payments.filter(p => p.status === 'pending').reduce((s,p) => s + parseFloat(p.amount||0), 0);
+      document.getElementById('totalRevenue').textContent = fmtPeso(paid);
+      document.getElementById('totalPending').textContent = fmtPeso(pending);
+      document.getElementById('totalTxns').textContent   = payments.length;
+      filter();
+    } catch(err) { showToast(err.message,'error'); }
+  }
+
+  function filter() {
+    const f = document.getElementById('statusFilter').value;
+    renderTable(f ? payments.filter(p => p.status === f) : payments);
+  }
+
+  function renderTable(list) {
+    const tbody = document.getElementById('payTable');
+    if (!list.length) { tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">No payments.</td></tr>'; return; }
+    tbody.innerHTML = list.map(p => `
+      <tr>
+        <td>${p.id}</td>
+        <td>${p.owner_name || '#' + p.owner_id}</td>
+        <td><span class="badge bg-secondary">${capitalize(p.reference_type)}</span></td>
+        <td class="fw-semibold">${fmtPeso(p.amount)}</td>
+        <td>${p.payment_method ? capitalize(p.payment_method) : '—'}</td>
+        <td>${statusBadge(p.status)}</td>
+        <td>${p.payment_date ? fmtDateTime(p.payment_date) : fmtDate(p.created_at)}</td>
+        <td><small class="text-muted">${p.transaction_id || '—'}</small></td>
+        <td>
+          <button class="btn btn-sm btn-outline-danger" onclick="delPayment(${p.id})"><i class="bi bi-trash"></i></button>
+        </td>
+      </tr>`).join('');
+  }
+
+  function openAdd() {
+    ['invOwner','invRefId','invAmount','invNotes'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('invRefType').value = '';
+  }
+
+  async function createInvoice() {
+    const body = {
+      owner_id:       document.getElementById('invOwner').value,
+      reference_type: document.getElementById('invRefType').value,
+      reference_id:   document.getElementById('invRefId').value,
+      amount:         document.getElementById('invAmount').value,
+      notes:          document.getElementById('invNotes').value.trim() || null
+    };
+    if (!body.owner_id || !body.reference_type || !body.reference_id || !body.amount) {
+      showToast('All required fields must be filled.','error'); return;
+    }
+    try {
+      await apiPost('/payments', body);
+      showToast('Invoice created!','success');
+      bootstrap.Modal.getInstance(document.getElementById('addModal')).hide();
+      load();
+    } catch(err) { showToast(err.message,'error'); }
+  }
+
+  async function delPayment(id) {
+    if (!confirmAction('Delete this payment record?')) return;
+    try {
+      await apiDelete('/payments/' + id);
+      showToast('Deleted.','success');
+      load();
+    } catch(err) { showToast(err.message,'error'); }
+  }
+
+  load();
+</script>
+</body>
+</html>
