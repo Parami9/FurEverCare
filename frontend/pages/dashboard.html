@@ -16,7 +16,7 @@
     <i class="bi bi-list fs-5"></i>
   </button>
   <a class="navbar-brand fw-bold text-white" href="#">
-    <i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>Fur<span style="color:#ff8f00">Ever</span>Care
+    <i class="bi bi-heart-fill me-1" style="color:#2f80ed"></i>Fur<span style="color:#2f80ed">Ever</span>Care
   </a>
   <div class="ms-auto d-flex align-items-center gap-2">
     <span class="text-white small d-none d-md-block" id="welcomeUser"></span>
@@ -45,95 +45,86 @@
 
   <!-- ── Main Content ───────────────────────────────────────── -->
   <main class="main-content flex-grow-1">
-    <div class="page-title"><i class="bi bi-speedometer2 me-2"></i>Dashboard</div>
-
-    <!-- Stat Cards -->
-    <div class="row g-3 mb-4">
-      <div class="col-6 col-md-3">
-        <div class="stat-card" style="background:linear-gradient(135deg,#43a047,#1b5e20)">
-          <div><div class="stat-num" id="statPets">—</div><div class="stat-label">My Pets</div></div>
-          <i class="bi bi-heart-fill stat-icon ms-auto"></i>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-card" style="background:linear-gradient(135deg,#1e88e5,#0d47a1)">
-          <div><div class="stat-num" id="statAppt">—</div><div class="stat-label">Appointments</div></div>
-          <i class="bi bi-calendar-check stat-icon ms-auto"></i>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-card" style="background:linear-gradient(135deg,#fb8c00,#e65100)">
-          <div><div class="stat-num" id="statVacc">—</div><div class="stat-label">Vaccinations</div></div>
-          <i class="bi bi-shield-check stat-icon ms-auto"></i>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-card" style="background:linear-gradient(135deg,#e53935,#b71c1c)">
-          <div><div class="stat-num" id="statPayments">—</div><div class="stat-label">Pending Bills</div></div>
-          <i class="bi bi-credit-card stat-icon ms-auto"></i>
-        </div>
-      </div>
+    <!-- Greeting Section -->
+    <div class="greeting-section mb-4">
+      <h1 class="greeting-title mb-1">Hello, <span id="welcomeName">Sarah</span>! 👋</h1>
+      <p class="greeting-subtitle">Here's what's happening with your furry friends today.</p>
+      <a href="appointments.html" class="btn btn-custom-primary mt-2">
+        <i class="bi bi-plus-circle me-2"></i>Book Service
+      </a>
     </div>
 
-    <!-- Upcoming vaccination reminder -->
-    <div id="vaccReminder" class="alert alert-warning d-none mb-4">
-      <i class="bi bi-bell-fill me-2"></i>
-      <strong>Upcoming Vaccinations!</strong>
-      <span id="vaccReminderText"></span>
-      <a href="vaccinations.html" class="alert-link ms-2">View Details →</a>
-    </div>
-
-    <div class="row g-3">
-      <!-- Recent appointments -->
+    <!-- Main Content Grid -->
+    <div class="row g-4 mb-4">
+      <!-- Upcoming Appointments -->
       <div class="col-lg-8">
-        <div class="card h-100">
-          <div class="card-header d-flex align-items-center justify-content-between"
-               style="background:var(--primary);color:#fff">
-            <span><i class="bi bi-calendar-check me-2"></i>Upcoming Appointments</span>
-            <a href="appointments.html" class="btn btn-sm btn-light">View All</a>
-          </div>
-          <div class="card-body p-0">
-            <div class="table-responsive">
-              <table class="table table-hover mb-0">
-                <thead class="table-light"><tr>
-                  <th>Pet</th><th>Vet</th><th>Date</th><th>Time</th><th>Status</th>
-                </tr></thead>
-                <tbody id="apptTable"><tr><td colspan="5" class="text-center text-muted py-3">Loading…</td></tr></tbody>
-              </table>
+        <div class="section-title mb-3">
+          <i class="bi bi-calendar-check me-2"></i>Upcoming Appointments
+          <a href="appointments.html" class="float-end text-decoration-none">View calendar →</a>
+        </div>
+        <div id="appointmentsContainer" class="appointments-container">
+          <div class="text-center text-muted py-4">Loading…</div>
+        </div>
+      </div>
+
+      <!-- Health Reminders -->
+      <div class="col-lg-4">
+        <div class="section-title mb-3">Health Reminders</div>
+        <div id="healthRemindersContainer" class="health-reminders-container">
+          <div class="text-center text-muted py-4">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Pets Section -->
+    <div class="mb-4">
+      <div class="section-title mb-3 d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-heart me-2"></i>My Pets</span>
+        <a href="pets.html" class="btn btn-sm btn-custom-primary">+ Add Pet</a>
+      </div>
+      <div id="myPetsContainer" class="pets-container row g-3">
+        <div class="col-12 text-center text-muted py-4">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Recent Treatments -->
+    <div class="mb-4">
+      <div class="section-title mb-3">Recent Treatments</div>
+      <div id="recentTreatmentsContainer" class="treatments-container">
+        <div class="text-center text-muted py-4">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Available Services -->
+    <div class="mb-4">
+      <div class="services-section p-5 rounded-4">
+        <h2 class="text-white mb-4">Available Services</h2>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="bi bi-stethoscope"></i>
+              </div>
+              <h5 class="service-title">Vet Consultation</h5>
+              <p class="service-desc">Book a checkup or medical review with our expert veterinarians.</p>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- My pets quick list -->
-      <div class="col-lg-4">
-        <div class="card h-100">
-          <div class="card-header d-flex align-items-center justify-content-between"
-               style="background:var(--primary);color:#fff">
-            <span><i class="bi bi-heart me-2"></i>My Pets</span>
-            <a href="pets.html" class="btn btn-sm btn-light">Manage</a>
+          <div class="col-md-4">
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="bi bi-scissors"></i>
+              </div>
+              <h5 class="service-title">Grooming Spa</h5>
+              <p class="service-desc">Treat them to a relaxing bath, trim, and nail clipping session.</p>
+            </div>
           </div>
-          <div class="card-body" id="petsQuickList">
-            <p class="text-muted text-center py-3">Loading…</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quick actions -->
-    <div class="row g-3 mt-1">
-      <div class="col-12">
-        <div class="card">
-          <div class="card-header" style="background:var(--primary);color:#fff">
-            <i class="bi bi-lightning-fill me-2"></i>Quick Actions
-          </div>
-          <div class="card-body">
-            <div class="d-flex flex-wrap gap-2">
-              <a href="pets.html" class="btn btn-success"><i class="bi bi-plus-circle me-1"></i>Add Pet</a>
-              <a href="appointments.html" class="btn btn-primary"><i class="bi bi-calendar-plus me-1"></i>Book Appointment</a>
-              <a href="services.html"  class="btn btn-info text-white"><i class="bi bi-scissors me-1"></i>Book Grooming</a>
-              <a href="payments.html"  class="btn btn-warning"><i class="bi bi-credit-card me-1"></i>View Bills</a>
-              <a href="products.html"  class="btn btn-outline-success"><i class="bi bi-shop me-1"></i>Shop</a>
+          <div class="col-md-4">
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="bi bi-bag-heart"></i>
+              </div>
+              <h5 class="service-title">Pet Food Shop</h5>
+              <p class="service-desc">Stock up on their favorite premium treats, toys, and essentials.</p>
             </div>
           </div>
         </div>
@@ -148,6 +139,8 @@
   requireAuth();
   const user = getUser();
   if (user?.role === 'admin') window.location.href = 'admin.html';
+  
+  document.getElementById('welcomeName').textContent = (user?.name || 'Sarah').split(' ')[0];
   document.getElementById('welcomeUser').textContent = 'Hi, ' + (user?.name || '');
 
   // Toggle sidebar on mobile
@@ -158,61 +151,97 @@
 
   async function loadDashboard() {
     try {
-      const [pets, appts, vaccs, payments] = await Promise.all([
+      const [pets, appts, vaccs, treatments] = await Promise.all([
         apiGet('/pets/my'),
         apiGet('/appointments/my'),
         apiGet('/vaccinations/my'),
-        apiGet('/payments/my')
+        apiGet('/treatments/my')
       ]);
 
-      // Stats
-      document.getElementById('statPets').textContent     = pets.length;
-      document.getElementById('statAppt').textContent     = appts.filter(a => a.status === 'pending' || a.status === 'approved').length;
-      document.getElementById('statVacc').textContent     = vaccs.length;
-      document.getElementById('statPayments').textContent = payments.filter(p => p.status === 'pending').length;
-
-      // Vaccination reminders (next 30 days)
-      const today = new Date();
-      const soon  = new Date(); soon.setDate(today.getDate() + 30);
-      const due   = vaccs.filter(v => v.next_due_date && new Date(v.next_due_date) <= soon && new Date(v.next_due_date) >= today);
-      if (due.length) {
-        document.getElementById('vaccReminder').classList.remove('d-none');
-        document.getElementById('vaccReminderText').textContent =
-          ` ${due.length} vaccine(s) due within 30 days.`;
-      }
-
-      // Upcoming appointments table
-      const upcoming = appts.filter(a => ['pending','approved'].includes(a.status))
-                            .sort((a,b) => new Date(a.appointment_date) - new Date(b.appointment_date))
-                            .slice(0, 5);
-      const tbody = document.getElementById('apptTable');
-      if (upcoming.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">No upcoming appointments.</td></tr>';
+      // Upcoming appointments - show as cards
+      const upcomingAppts = appts.filter(a => ['pending','approved'].includes(a.status))
+                                 .sort((a,b) => new Date(a.appointment_date) - new Date(b.appointment_date))
+                                 .slice(0, 4);
+      const apptContainer = document.getElementById('appointmentsContainer');
+      if (upcomingAppts.length === 0) {
+        apptContainer.innerHTML = '<div class="text-center text-muted py-4">No upcoming appointments.</div>';
       } else {
-        tbody.innerHTML = upcoming.map(a => `
-          <tr>
-            <td>${a.pet_name || '—'}</td>
-            <td>${a.vet_name || '—'}</td>
-            <td>${fmtDate(a.appointment_date)}</td>
-            <td>${a.appointment_time?.slice(0,5) || '—'}</td>
-            <td>${statusBadge(a.status)}</td>
-          </tr>`).join('');
-      }
-
-      // Pets quick list
-      const petsContainer = document.getElementById('petsQuickList');
-      if (pets.length === 0) {
-        petsContainer.innerHTML = `<div class="empty-state"><i class="bi bi-heart"></i><p>No pets yet.</p>
-          <a href="pets.html" class="btn btn-sm btn-primary">Add Pet</a></div>`;
-      } else {
-        petsContainer.innerHTML = pets.slice(0, 5).map(p => `
-          <div class="d-flex align-items-center gap-2 py-2 border-bottom">
-            <span class="fs-4">${p.species?.toLowerCase().includes('cat') ? '🐱' : p.species?.toLowerCase().includes('dog') ? '🐶' : '🐾'}</span>
-            <div>
-              <div class="fw-semibold">${p.name}</div>
-              <small class="text-muted">${p.species} ${p.breed ? '· '+p.breed : ''}</small>
+        apptContainer.innerHTML = upcomingAppts.map(a => `
+          <div class="appointment-card mb-3">
+            <div class="appointment-date">
+              <div class="date-num">${new Date(a.appointment_date).getDate()}</div>
+              <div class="date-month">${new Date(a.appointment_date).toLocaleDateString('en-US', {month: 'short'})}</div>
             </div>
-          </div>`).join('');
+            <div class="appointment-details">
+              <h5 class="appointment-title">${a.treatment_name || 'Appointment'}</h5>
+              <p class="appointment-vet">${a.vet_name || 'Dr. Veterinarian'} • with ${a.pet_name || 'Your Pet'}</p>
+            </div>
+            <div class="appointment-time">
+              <div class="time">${a.appointment_time?.slice(0,5) || 'TBA'}</div>
+              <a href="appointments.html" class="btn btn-sm btn-outline-primary">Reschedule</a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Health Reminders
+      const healthContainer = document.getElementById('healthRemindersContainer');
+      const today = new Date();
+      const soon = new Date(); soon.setDate(today.getDate() + 30);
+      const dueVaccs = vaccs.filter(v => v.next_due_date && new Date(v.next_due_date) <= soon && new Date(v.next_due_date) >= today);
+      
+      if (dueVaccs.length === 0) {
+        healthContainer.innerHTML = '<div class="text-center text-muted py-4">No pending health reminders.</div>';
+      } else {
+        healthContainer.innerHTML = dueVaccs.slice(0, 3).map(v => `
+          <div class="health-reminder-card mb-2">
+            <div class="reminder-icon">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <div class="reminder-content">
+              <h6 class="reminder-title">${v.vaccine_name || 'Vaccination'}</h6>
+              <small class="reminder-pet">${v.pet_name || 'Pet'} • Due in ${Math.ceil((new Date(v.next_due_date) - today) / (1000*60*60*24))} days</small>
+            </div>
+          </div>
+        `).join('') + (dueVaccs.length > 3 ? '<a href="vaccinations.html" class="btn btn-sm btn-primary w-100 mt-2">View All</a>' : '');
+      }
+
+      // My Pets - show as cards
+      const petsContainer = document.getElementById('myPetsContainer');
+      if (pets.length === 0) {
+        petsContainer.innerHTML = '<div class="col-12"><div class="empty-state"><i class="bi bi-heart"></i><p>No pets yet.</p><a href="pets.html" class="btn btn-sm btn-primary">Add Pet</a></div></div>';
+      } else {
+        petsContainer.innerHTML = pets.slice(0, 4).map(p => `
+          <div class="col-md-6 col-lg-3">
+            <div class="pet-card">
+              <div class="pet-image">${p.species?.toLowerCase().includes('cat') ? '🐱' : p.species?.toLowerCase().includes('dog') ? '🐶' : '🐾'}</div>
+              <div class="pet-info">
+                <h6 class="pet-name">${p.name}</h6>
+                <small class="pet-breed">${p.breed || p.species}</small>
+              </div>
+              <a href="pets.html" class="btn btn-sm btn-outline-primary">Profile</a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Recent Treatments
+      const treatmentsContainer = document.getElementById('recentTreatmentsContainer');
+      if (!treatments || treatments.length === 0) {
+        treatmentsContainer.innerHTML = '<div class="text-center text-muted py-4">No recent treatments.</div>';
+      } else {
+        treatmentsContainer.innerHTML = '<div class="row g-3">' + treatments.slice(0, 3).map(t => `
+          <div class="col-md-4">
+            <div class="treatment-card">
+              <div class="treatment-status ${t.status || 'completed'}">
+                ${t.status === 'completed' ? '<i class="bi bi-check-circle-fill me-1"></i>Done' : '<i class="bi bi-info-circle me-1"></i>In Progress'}
+              </div>
+              <h6 class="treatment-name">${t.treatment_name || 'Treatment'}</h6>
+              <p class="treatment-pet">${t.pet_name || 'Your Pet'}</p>
+              <small class="treatment-date">${t.treatment_date ? fmtDate(t.treatment_date) : 'Date TBA'}</small>
+            </div>
+          </div>
+        `).join('') + '</div>';
       }
     } catch (err) {
       showToast(err.message || 'Failed to load dashboard.', 'error');

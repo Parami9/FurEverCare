@@ -10,7 +10,7 @@
 <body>
 <nav class="navbar navbar-furev sticky-top px-3" style="height:56px">
   <button class="btn btn-sm text-white d-lg-none me-2" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
-  <a class="navbar-brand fw-bold text-white" href="#"><i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>Fur<span style="color:#ff8f00">Ever</span>Care</a>
+  <a class="navbar-brand fw-bold text-white" href="#"><i class="bi bi-heart-fill me-1" style="color:#2f80ed"></i>Fur<span style="color:#2f80ed">Ever</span>Care</a>
   <div class="ms-auto d-flex gap-2">
     <span class="text-white small d-none d-md-block" id="welcomeUser"></span>
     <button class="btn btn-sm btn-danger" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
@@ -33,15 +33,38 @@
     </ul>
   </nav>
   <main class="main-content flex-grow-1">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <div class="page-title mb-0"><i class="bi bi-heart me-2"></i>My Pets</div>
-      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#petModal" onclick="openAdd()">
-        <i class="bi bi-plus-circle me-1"></i>Add Pet
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-start mb-4">
+      <div>
+        <h1 class="page-title mb-1"><i class="bi bi-heart me-2"></i>My Pets</h1>
+        <p class="text-muted">Manage your furry family members' health and details.</p>
+      </div>
+      <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#petModal" onclick="openAdd()">
+        <i class="bi bi-plus me-1"></i>Add New Pet
       </button>
     </div>
 
-    <div id="petsGrid" class="row g-3">
-      <div class="col-12 text-center py-5 text-muted">Loading pets…</div>
+    <!-- Pets Tabs/Cards -->
+    <div class="pets-tabs-container mb-4" id="petsTabsContainer">
+      <div class="pets-tabs" id="petsTabs">
+        <!-- Pet tabs will be generated here -->
+      </div>
+    </div>
+
+    <!-- Pet Detail View -->
+    <div id="petDetailView" class="pet-detail-section">
+      <!-- Pet detail will be generated here -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="text-center py-5" style="display:none">
+      <div class="empty-state">
+        <i class="bi bi-heart"></i>
+        <p>You haven't added any pets yet.</p>
+        <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#petModal" onclick="openAdd()">
+          <i class="bi bi-plus me-1"></i>Add Your First Pet
+        </button>
+      </div>
     </div>
   </main>
 </div>
@@ -51,7 +74,7 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header" style="background:var(--primary);color:#fff">
-        <h5 class="modal-title" id="petModalTitle">Add Pet</h5>
+        <h5 class="modal-title" id="petModalTitle">Add New Pet</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
@@ -72,29 +95,53 @@
             </div>
             <div class="col-md-6">
               <label class="form-label fw-semibold">Breed</label>
-              <input type="text" id="petBreed" class="form-control" placeholder="e.g. Labrador"/>
+              <input type="text" id="petBreed" class="form-control" placeholder="e.g. Golden Retriever"/>
             </div>
-            <div class="col-md-3">
-              <label class="form-label fw-semibold">Age (years)</label>
-              <input type="number" id="petAge" class="form-control" min="0" max="99"/>
-            </div>
-            <div class="col-md-3">
-              <label class="form-label fw-semibold">Weight (kg)</label>
-              <input type="number" id="petWeight" class="form-control" step="0.1" min="0"/>
-            </div>
-            <div class="col-md-4">
+            <div class="col-md-6">
               <label class="form-label fw-semibold">Gender</label>
               <select id="petGender" class="form-select">
                 <option>Unknown</option><option>Male</option><option>Female</option>
               </select>
             </div>
             <div class="col-md-4">
+              <label class="form-label fw-semibold">Date of Birth</label>
+              <input type="date" id="petBirthday" class="form-control"/>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Weight (kg)</label>
+              <input type="number" id="petWeight" class="form-control" step="0.1" min="0" placeholder="30"/>
+            </div>
+            <div class="col-md-4">
               <label class="form-label fw-semibold">Color / Markings</label>
-              <input type="text" id="petColor" class="form-control" placeholder="e.g. Golden"/>
+              <input type="text" id="petColor" class="form-control" placeholder="e.g. Golden Brown"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Microchip ID</label>
+              <input type="text" id="petMicrochip" class="form-control" placeholder="e.g. 985614002345678"/>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Blood Type</label>
+              <input type="text" id="petBloodType" class="form-control" placeholder="e.g. DEA 1.1 Positive"/>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Spayed / Neutered</label>
+              <select id="petSpayedNeutered" class="form-select">
+                <option value="">Unknown</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Allergies</label>
+              <input type="text" id="petAllergies" class="form-control" placeholder="e.g. Chicken, Dust Mites"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Current Medication</label>
+              <input type="text" id="petMedication" class="form-control" placeholder="e.g. Heartgard Plus (Monthly)"/>
             </div>
             <div class="col-12">
               <label class="form-label fw-semibold">Health Notes</label>
-              <textarea id="petHealthNotes" class="form-control" rows="2" placeholder="Allergies, conditions, etc."></textarea>
+              <textarea id="petHealthNotes" class="form-control" rows="2" placeholder="Any additional health information..."></textarea>
             </div>
           </div>
         </form>
@@ -102,22 +149,6 @@
       <div class="modal-footer">
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
         <button class="btn btn-primary" id="savePetBtn" onclick="savePet()">Save Pet</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- View Pet Modal -->
-<div class="modal fade" id="viewPetModal" tabindex="-1">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header" style="background:var(--primary);color:#fff">
-        <h5 class="modal-title">Pet Details</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body" id="viewPetBody"></div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
   </div>
@@ -131,6 +162,255 @@
   if (user?.role === 'admin') window.location.href = 'admin-pets.html';
   document.getElementById('welcomeUser').textContent = user?.name || '';
   document.getElementById('sidebarToggle').onclick = () => document.getElementById('sidebar').classList.toggle('show');
+  setActiveNav('.sidebar .nav-link');
+
+  let petsData = [];
+  let selectedPetId = null;
+
+  async function loadPets() {
+    try {
+      petsData = await apiGet('/pets/my');
+      renderPets();
+    } catch (err) { showToast(err.message, 'error'); }
+  }
+
+  function renderPets() {
+    if (!petsData.length) {
+      document.getElementById('petsTabs').innerHTML = '';
+      document.getElementById('petDetailView').innerHTML = '';
+      document.getElementById('emptyState').style.display = 'block';
+      return;
+    }
+
+    document.getElementById('emptyState').style.display = 'none';
+
+    // Render tabs
+    const tabsHtml = petsData.map((p, idx) => `
+      <div class="pet-tab ${selectedPetId === p.id || (idx === 0 && !selectedPetId) ? 'active' : ''}" 
+           onclick="selectPet(${p.id})" data-pet-id="${p.id}">
+        <div class="pet-tab-avatar">${speciesEmoji(p.species)}</div>
+        <div class="pet-tab-name">${p.name}</div>
+      </div>
+    `).join('');
+    document.getElementById('petsTabs').innerHTML = tabsHtml;
+
+    // Select first pet if none selected
+    if (!selectedPetId && petsData.length > 0) {
+      selectedPetId = petsData[0].id;
+    }
+
+    // Render detail view
+    renderPetDetail();
+  }
+
+  function renderPetDetail() {
+    const pet = petsData.find(p => p.id === selectedPetId);
+    if (!pet) return;
+
+    const age = calculateAge(pet.birthday);
+    const detailHtml = `
+      <div class="row g-4">
+        <!-- Pet Info Column -->
+        <div class="col-lg-4">
+          <div class="pet-card-main">
+            <div class="pet-image-container">
+              ${speciesEmoji(pet.species)}
+            </div>
+            <h2 class="pet-name-main">${pet.name}</h2>
+            <div class="pet-badges">
+              <span class="badge bg-primary">${pet.species}</span>
+            </div>
+            <p class="pet-breed-main">${pet.breed || 'Mixed'} • ${pet.gender || 'Unknown'}</p>
+            <button class="btn btn-outline-primary w-100 mt-3" onclick="editSelectedPet()">
+              <i class="bi bi-pencil me-1"></i>Edit Profile
+            </button>
+          </div>
+
+          <!-- Quick Info -->
+          <div class="pet-info-box mt-3">
+            <div class="info-row">
+              <span class="info-label">Age</span>
+              <span class="info-value">${age}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Weight</span>
+              <span class="info-value">${pet.weight ? pet.weight + ' kg' : '—'}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Birthday</span>
+              <span class="info-value">${pet.birthday ? fmtDateDDMMYYYY(pet.birthday) : '—'}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Health Info Column -->
+        <div class="col-lg-8">
+          <div class="row g-3">
+            <!-- Health Information -->
+            <div class="col-lg-6">
+              <div class="health-section">
+                <h5 class="section-title"><i class="bi bi-heart-pulse me-2"></i>Health Information</h5>
+                <div class="health-item">
+                  <label class="health-label">Microchip ID</label>
+                  <p class="health-value">${pet.microchip_id || '—'}</p>
+                </div>
+                <div class="health-item">
+                  <label class="health-label">Spayed / Neutered</label>
+                  <p class="health-value">${pet.spayed_neutered || '—'}</p>
+                </div>
+                <div class="health-item">
+                  <label class="health-label">Blood Type</label>
+                  <p class="health-value">${pet.blood_type || '—'}</p>
+                </div>
+                <div class="health-item">
+                  <label class="health-label">Allergies</label>
+                  <p class="health-value">${pet.allergies ? `<span class="allergy-badge">${pet.allergies}</span>` : '—'}</p>
+                </div>
+                <div class="health-item">
+                  <label class="health-label">Current Medication</label>
+                  <p class="health-value">${pet.current_medication || '—'}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vaccination History -->
+            <div class="col-lg-6">
+              <div class="health-section">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="section-title mb-0"><i class="bi bi-shield-check me-2"></i>Vaccination History</h5>
+                  <a href="vaccinations.html" class="text-primary text-decoration-none">View All</a>
+                </div>
+                <div id="vaccinationsList_${pet.id}" class="vaccinations-list">
+                  <p class="text-muted small">Loading vaccinations...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('petDetailView').innerHTML = detailHtml;
+
+    // Load vaccinations
+    loadVaccinations(pet.id);
+  }
+
+  async function loadVaccinations(petId) {
+    try {
+      const vaccs = await apiGet('/vaccinations/my');
+      const petVaccs = vaccs.filter(v => v.pet_id === petId).slice(0, 3);
+      
+      const vaccHtml = petVaccs.length ? petVaccs.map(v => `
+        <div class="vaccination-item">
+          <div class="vacc-check"><i class="bi bi-check-circle-fill"></i></div>
+          <div class="vacc-info">
+            <h6 class="vacc-name">${v.vaccine_name || 'Vaccination'}</h6>
+            <small class="vacc-date">Administered: ${fmtDate(v.vaccination_date)}</small>
+          </div>
+          <div class="vacc-due">
+            <small class="label">Next Due</small>
+            <p class="value">${v.next_due_date ? fmtDate(v.next_due_date) : 'TBD'}</p>
+          </div>
+        </div>
+      `).join('') : '<p class="text-muted small">No vaccinations recorded yet.</p>';
+
+      document.getElementById(`vaccinationsList_${petId}`).innerHTML = vaccHtml;
+    } catch (err) {
+      console.error('Error loading vaccinations:', err);
+    }
+  }
+
+  function selectPet(petId) {
+    selectedPetId = petId;
+    document.querySelectorAll('.pet-tab').forEach(t => t.classList.remove('active'));
+    document.querySelector(`.pet-tab[data-pet-id="${petId}"]`).classList.add('active');
+    renderPetDetail();
+  }
+
+  function speciesEmoji(s) {
+    const m = { dog:'🐶', cat:'🐱', rabbit:'🐰', bird:'🐦', fish:'🐠', hamster:'🐹' };
+    return m[(s||'').toLowerCase()] || '🐾';
+  }
+
+  function calculateAge(birthday) {
+    if (!birthday) return '—';
+    const today = new Date();
+    const birth = new Date(birthday);
+    let years = today.getFullYear() - birth.getFullYear();
+    let months = today.getMonth() - birth.getMonth();
+    if (months < 0) { years--; months += 12; }
+    if (years === 0) return months + ' Months';
+    if (months === 0) return years + ' Year' + (years > 1 ? 's' : '');
+    return years + ' Year' + (years > 1 ? 's' : '') + ' ' + months + ' Mo' + (months > 1 ? 's' : '');
+  }
+
+  function openAdd() {
+    document.getElementById('petModalTitle').textContent = 'Add New Pet';
+    document.getElementById('petForm').reset();
+    document.getElementById('petId').value = '';
+  }
+
+  function editSelectedPet() {
+    if (!selectedPetId) return;
+    const p = petsData.find(x => x.id === selectedPetId);
+    if (!p) return;
+    document.getElementById('petModalTitle').textContent = 'Edit Pet — ' + p.name;
+    document.getElementById('petId').value              = p.id;
+    document.getElementById('petName').value            = p.name;
+    document.getElementById('petSpecies').value         = p.species;
+    document.getElementById('petBreed').value           = p.breed || '';
+    document.getElementById('petGender').value          = p.gender || 'Unknown';
+    document.getElementById('petBirthday').value        = p.birthday || '';
+    document.getElementById('petWeight').value          = p.weight ?? '';
+    document.getElementById('petColor').value           = p.color || '';
+    document.getElementById('petMicrochip').value       = p.microchip_id || '';
+    document.getElementById('petBloodType').value       = p.blood_type || '';
+    document.getElementById('petSpayedNeutered').value  = p.spayed_neutered || '';
+    document.getElementById('petAllergies').value       = p.allergies || '';
+    document.getElementById('petMedication').value      = p.current_medication || '';
+    document.getElementById('petHealthNotes').value     = p.health_notes || '';
+    new bootstrap.Modal(document.getElementById('petModal')).show();
+  }
+
+  async function savePet() {
+    const id = document.getElementById('petId').value;
+    const body = {
+      name:                 document.getElementById('petName').value.trim(),
+      species:              document.getElementById('petSpecies').value,
+      breed:                document.getElementById('petBreed').value.trim() || null,
+      gender:               document.getElementById('petGender').value,
+      birthday:             document.getElementById('petBirthday').value || null,
+      weight:               document.getElementById('petWeight').value || null,
+      color:                document.getElementById('petColor').value.trim() || null,
+      microchip_id:         document.getElementById('petMicrochip').value.trim() || null,
+      blood_type:           document.getElementById('petBloodType').value.trim() || null,
+      spayed_neutered:      document.getElementById('petSpayedNeutered').value || null,
+      allergies:            document.getElementById('petAllergies').value.trim() || null,
+      current_medication:   document.getElementById('petMedication').value.trim() || null,
+      health_notes:         document.getElementById('petHealthNotes').value.trim() || null
+    };
+    if (!body.name || !body.species) { showToast('Name and species are required.', 'error'); return; }
+    const btn = document.getElementById('savePetBtn');
+    btn.disabled = true;
+    try {
+      if (id) {
+        await apiPut('/pets/' + id, body);
+        showToast('Pet updated!', 'success');
+      } else {
+        const result = await apiPost('/pets', body);
+        selectedPetId = result.id;
+        showToast('Pet added!', 'success');
+      }
+      bootstrap.Modal.getInstance(document.getElementById('petModal')).hide();
+      loadPets();
+    } catch(err) { showToast(err.message,'error'); }
+    finally { btn.disabled = false; }
+  }
+
+  loadPets();
+</script>
+</body>
+</html>
 
   let petsData = [];
 

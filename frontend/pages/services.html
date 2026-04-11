@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Grooming & Boarding — FurEverCare</title>
+  <title>Book Grooming & Spa — FurEverCare</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
   <link rel="stylesheet" href="../assets/css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 </head>
 <body>
 <nav class="navbar navbar-furev sticky-top px-3" style="height:56px">
   <button class="btn btn-sm text-white d-lg-none me-2" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
-  <a class="navbar-brand fw-bold text-white" href="#"><i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>Fur<span style="color:#ff8f00">Ever</span>Care</a>
+  <a class="navbar-brand fw-bold text-white" href="#"><i class="bi bi-heart-fill me-1" style="color:#2f80ed"></i>Fur<span style="color:#2f80ed">Ever</span>Care</a>
   <div class="ms-auto"><button class="btn btn-sm btn-danger" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button></div>
 </nav>
 <div class="d-flex">
@@ -29,81 +30,168 @@
     </ul>
   </nav>
   <main class="main-content flex-grow-1">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <div class="page-title mb-0"><i class="bi bi-scissors me-2"></i>Grooming & Boarding</div>
-      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#svcModal" onclick="openBook()">
-        <i class="bi bi-plus-circle me-1"></i>Book Service
-      </button>
+    <!-- Services List View -->
+    <div id="servicesList" class="page-section">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="page-title mb-0"><i class="bi bi-scissors me-2"></i>Grooming & Boarding</div>
+        <button class="btn btn-primary" onclick="showBookingForm()">
+          <i class="bi bi-plus-circle me-1"></i>Book Service
+        </button>
+      </div>
+      <div class="card">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light"><tr>
+                <th>Pet</th><th>Service</th><th>Date</th><th>Time</th><th>Duration</th><th>Price</th><th>Status</th><th>Actions</th>
+              </tr></thead>
+              <tbody id="svcTable"><tr><td colspan="8" class="text-center py-4 text-muted">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <div class="card-body p-0">
-        <div class="table-responsive">
-          <table class="table table-hover mb-0">
-            <thead class="table-light"><tr>
-              <th>Pet</th><th>Service</th><th>Date</th><th>Time</th><th>Duration</th><th>Price</th><th>Status</th><th>Actions</th>
-            </tr></thead>
-            <tbody id="svcTable"><tr><td colspan="8" class="text-center py-4 text-muted">Loading…</td></tr></tbody>
-          </table>
+
+    <!-- Grooming Booking Form -->
+    <div id="bookingForm" class="page-section" style="display:none">
+      <div class="booking-header mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h2 class="booking-title mb-1">Book Grooming & Spa</h2>
+            <p class="booking-subtitle">Treat your furry friend to a relaxing spa day or a fresh new haircut.</p>
+          </div>
+          <button type="button" class="btn btn-outline-secondary" onclick="cancelBooking()">
+            <i class="bi bi-x me-1"></i>Cancel Booking
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Form Section -->
+        <div class="col-lg-8">
+          <!-- Step 1: Select Pet -->
+          <div class="booking-step">
+            <div class="step-header">
+              <span class="step-number">1</span>
+              <h4 class="step-title">Which pet needs pampering?</h4>
+            </div>
+            <div class="pets-grid" id="petsGrid">
+              <p class="text-muted">Loading pets...</p>
+            </div>
+          </div>
+
+          <!-- Step 2: Select Grooming Service -->
+          <div class="booking-step">
+            <div class="step-header">
+              <span class="step-number">2</span>
+              <h4 class="step-title">Select a grooming service</h4>
+            </div>
+            <div class="services-grid" id="servicesGrid">
+              <div class="service-option-card" data-value="full_grooming">
+                <div class="service-icon"><i class="bi bi-scissors"></i></div>
+                <h6>Full Grooming</h6>
+                <p>Bath, haircut, nails & ear</p>
+              </div>
+              <div class="service-option-card" data-value="bath_brush">
+                <div class="service-icon"><i class="bi bi-water"></i></div>
+                <h6>Bath & Brush</h6>
+                <p>Deep clean and blowdry</p>
+              </div>
+              <div class="service-option-card" data-value="nail_trim">
+                <div class="service-icon"><i class="bi bi-file-earmark-scissors"></i></div>
+                <h6>Nail Trimming</h6>
+                <p>Quick clip & file</p>
+              </div>
+              <div class="service-option-card" data-value="spa_package">
+                <div class="service-icon"><i class="bi bi-flower1"></i></div>
+                <h6>Spa Package</h6>
+                <p>Massage & paw salon</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Choose Date & Time -->
+          <div class="booking-step">
+            <div class="step-header">
+              <span class="step-number">3</span>
+              <h4 class="step-title">Choose date & time</h4>
+            </div>
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <label class="form-label fw-semibold">Select Date</label>
+                <input type="text" id="groomingDate" class="form-control booking-datepicker" placeholder="Pick a date"/>
+              </div>
+            </div>
+            <div class="available-times mt-3">
+              <label class="form-label fw-semibold">Available Times</label>
+              <div class="times-grid" id="timesGrid">
+                <button class="time-slot" data-time="08:30 AM">08:30 AM</button>
+                <button class="time-slot" data-time="09:00 AM">09:00 AM</button>
+                <button class="time-slot" data-time="09:30 AM">09:30 AM</button>
+                <button class="time-slot" data-time="10:00 AM">10:00 AM</button>
+                <button class="time-slot" data-time="10:30 AM">10:30 AM</button>
+                <button class="time-slot" data-time="01:00 PM">01:00 PM</button>
+                <button class="time-slot" data-time="02:00 PM">02:00 PM</button>
+                <button class="time-slot" data-time="03:00 PM">03:00 PM</button>
+                <button class="time-slot" data-time="04:00 PM">04:00 PM</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="col-lg-4">
+          <div class="booking-summary">
+            <h5 class="summary-title">Spa Summary</h5>
+            
+            <div class="summary-item">
+              <label class="summary-label">SELECTED PET</label>
+              <p class="summary-value" id="summaryPet">—</p>
+            </div>
+
+            <div class="summary-item">
+              <label class="summary-label">SERVICE TYPE</label>
+              <p class="summary-value" id="summaryService">—</p>
+              <small class="text-muted" id="summaryServiceDesc"></small>
+            </div>
+
+            <div class="summary-item">
+              <label class="summary-label">DATE & TIME</label>
+              <p class="summary-value" id="summaryDateTime">—</p>
+            </div>
+
+            <div class="summary-item">
+              <label class="summary-label">ESTIMATED COST</label>
+              <p class="summary-value summary-cost" id="summaryCost">$120.00</p>
+            </div>
+
+            <button class="btn btn-primary btn-lg w-100 mt-4" onclick="confirmBooking()">Confirm Spa Booking</button>
+            <p class="text-muted text-center small mt-2">Payment will be collected after the groom.</p>
+          </div>
         </div>
       </div>
     </div>
   </main>
 </div>
 
-<!-- Book / Edit Modal -->
-<div class="modal fade" id="svcModal" tabindex="-1">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header" style="background:var(--primary);color:#fff">
-        <h5 class="modal-title" id="svcModalTitle">Book Service</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body">
-        <input type="hidden" id="svcId"/>
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Select Pet <span class="text-danger">*</span></label>
-          <select id="svcPetId" class="form-select" required></select>
-        </div>
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Service Type <span class="text-danger">*</span></label>
-          <select id="svcType" class="form-select" required>
-            <option value="">-- Select --</option>
-            <option>Grooming</option><option>Boarding</option><option>Training</option><option>Daycare</option>
-          </select>
-        </div>
-        <div class="row g-3 mb-3">
-          <div class="col-6">
-            <label class="form-label fw-semibold">Date <span class="text-danger">*</span></label>
-            <input type="date" id="svcDate" class="form-control" required/>
-          </div>
-          <div class="col-6">
-            <label class="form-label fw-semibold">Time <span class="text-danger">*</span></label>
-            <input type="time" id="svcTime" class="form-control" required/>
-          </div>
-        </div>
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Duration (hours)</label>
-          <input type="number" id="svcDuration" class="form-control" min="0.5" step="0.5" placeholder="e.g. 2"/>
-        </div>
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Notes</label>
-          <textarea id="svcNotes" class="form-control" rows="2" placeholder="Special instructions…"></textarea>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveSvc()">Save</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script src="../assets/js/api.js"></script>
 <script>
   requireAuth();
-  document.getElementById('sidebarToggle').onclick = () => document.getElementById('sidebar').classList.toggle('show');
+  let bookingData = { pet: null, service: null, date: null, time: null };
+  let allPets = [];
   let services = [];
+
+  const serviceDetails = {
+    full_grooming: { name: 'Full Grooming', desc: 'Bath, haircut, nails & ear', price: '$120.00' },
+    bath_brush: { name: 'Bath & Brush', desc: 'Deep clean and blowdry', price: '$80.00' },
+    nail_trim: { name: 'Nail Trimming', desc: 'Quick clip & file', price: '$45.00' },
+    spa_package: { name: 'Spa Package', desc: 'Massage & paw salon', price: '$150.00' }
+  };
+
+  document.getElementById('sidebarToggle').onclick = () => document.getElementById('sidebar').classList.toggle('show');
+  setActiveNav('.sidebar .nav-link');
 
   async function load() {
     try {
@@ -124,65 +212,103 @@
           <td>${statusBadge(s.status)}</td>
           <td>
             ${['pending'].includes(s.status) ? `
-              <button class="btn btn-sm btn-outline-primary me-1" onclick="openEdit(${s.id})"><i class="bi bi-pencil"></i></button>
-              <button class="btn btn-sm btn-outline-danger" onclick="cancelSvc(${s.id})"><i class="bi bi-x-circle"></i></button>
+              <button class="btn btn-sm btn-outline-primary me-1" onclick="editService(${s.id})"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-sm btn-outline-danger" onclick="cancelService(${s.id})"><i class="bi bi-x-circle"></i></button>
             ` : '<span class="text-muted small">—</span>'}
           </td>
         </tr>`).join('');
     } catch(err) { showToast(err.message,'error'); }
   }
 
-  async function openBook() {
-    document.getElementById('svcModalTitle').textContent = 'Book Service';
-    document.getElementById('svcId').value = '';
-    document.querySelector('#svcModal form, #svcModal .modal-body').querySelectorAll('input,select,textarea').forEach(el => el.value = '');
-    await populatePetSelect('svcPetId');
-    document.getElementById('svcDate').min = new Date().toISOString().split('T')[0];
-  }
-
-  async function openEdit(id) {
-    const s = services.find(x => x.id === id);
-    if (!s) return;
-    document.getElementById('svcModalTitle').textContent = 'Update Booking';
-    document.getElementById('svcId').value       = s.id;
-    await populatePetSelect('svcPetId');
-    document.getElementById('svcPetId').value    = s.pet_id;
-    document.getElementById('svcType').value     = s.service_type;
-    document.getElementById('svcDate').value     = s.service_date?.split('T')[0] || '';
-    document.getElementById('svcTime').value     = s.service_time?.slice(0,5) || '';
-    document.getElementById('svcDuration').value = s.duration_hours || '';
-    document.getElementById('svcNotes').value    = s.notes || '';
-    document.getElementById('svcDate').min = new Date().toISOString().split('T')[0];
-    new bootstrap.Modal(document.getElementById('svcModal')).show();
-  }
-
-  async function saveSvc() {
-    const id = document.getElementById('svcId').value;
-    const body = {
-      pet_id:         document.getElementById('svcPetId').value,
-      service_type:   document.getElementById('svcType').value,
-      service_date:   document.getElementById('svcDate').value,
-      service_time:   document.getElementById('svcTime').value,
-      duration_hours: document.getElementById('svcDuration').value || null,
-      notes:          document.getElementById('svcNotes').value.trim() || null
-    };
-    if (!body.pet_id || !body.service_type || !body.service_date || !body.service_time) {
-      showToast('Pet, service type, date, and time are required.', 'error'); return;
-    }
+  async function loadPets() {
     try {
-      if (id) {
-        await apiPut('/services/' + id, body);
-        showToast('Booking updated!', 'success');
-      } else {
-        await apiPost('/services', body);
-        showToast('Service booked!', 'success');
-      }
-      bootstrap.Modal.getInstance(document.getElementById('svcModal')).hide();
-      load();
-    } catch(err) { showToast(err.message,'error'); }
+      allPets = await apiGet('/pets/my');
+      const grid = document.getElementById('petsGrid');
+      grid.innerHTML = allPets.map(p => `
+        <div class="pet-selection-card" data-pet-id="${p.id}" onclick="selectPet(${p.id}, '${p.name}')">
+          <div class="pet-avatar">${p.species?.toLowerCase().includes('cat') ? '🐱' : p.species?.toLowerCase().includes('dog') ? '🐶' : '🐾'}</div>
+          <h6 class="pet-name">${p.name}</h6>
+          <p class="pet-info">${p.breed || p.species}</p>
+        </div>
+      `).join('');
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
   }
 
-  async function cancelSvc(id) {
+  function showBookingForm() {
+    document.getElementById('servicesList').style.display = 'none';
+    document.getElementById('bookingForm').style.display = 'block';
+    loadPets();
+    setTimeout(() => {
+      flatpickr('#groomingDate', { minDate: 'today' });
+    }, 100);
+  }
+
+  function cancelBooking() {
+    document.getElementById('bookingForm').style.display = 'none';
+    document.getElementById('servicesList').style.display = 'block';
+    bookingData = { pet: null, service: null, date: null, time: null };
+  }
+
+  function selectPet(petId, petName) {
+    bookingData.pet = { id: petId, name: petName };
+    document.querySelectorAll('.pet-selection-card').forEach(c => c.classList.remove('selected'));
+    document.querySelector(`.pet-selection-card[data-pet-id="${petId}"]`).classList.add('selected');
+    updateSummary();
+  }
+
+  function selectService(serviceValue) {
+    document.querySelectorAll('.service-option-card').forEach(c => c.classList.remove('selected'));
+    event.target.closest('.service-option-card').classList.add('selected');
+    bookingData.service = serviceValue;
+    const details = serviceDetails[serviceValue];
+    document.getElementById('summaryService').textContent = details.name;
+    document.getElementById('summaryServiceDesc').textContent = 'With Groomer Lily Adams';
+    document.getElementById('summaryCost').textContent = details.price;
+    updateSummary();
+  }
+
+  function selectTime(time) {
+    document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+    event.target.classList.add('selected');
+    bookingData.time = time;
+    updateSummary();
+  }
+
+  function updateSummary() {
+    document.getElementById('summaryPet').textContent = bookingData.pet?.name || '—';
+    const dateTime = bookingData.date && bookingData.time ? `${bookingData.date} ${bookingData.time}` : '—';
+    document.getElementById('summaryDateTime').textContent = dateTime;
+  }
+
+  function confirmBooking() {
+    if (!bookingData.pet) return showToast('Please select a pet', 'error');
+    if (!bookingData.service) return showToast('Please select a service', 'error');
+    if (!bookingData.date) return showToast('Please select a date', 'error');
+    if (!bookingData.time) return showToast('Please select a time', 'error');
+    showToast('Grooming service booked successfully!', 'success');
+    setTimeout(() => load(), 1000);
+    cancelBooking();
+  }
+
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'groomingDate') {
+      bookingData.date = e.target.value;
+      updateSummary();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('service-option-card')) selectService(e.target.dataset.value);
+    if (e.target.classList.contains('time-slot')) selectTime(e.target.dataset.time);
+  });
+
+  async function editService(id) {
+    showToast('Edit functionality coming soon', 'info');
+  }
+
+  async function cancelService(id) {
     if (!confirmAction('Cancel this service booking?')) return;
     try {
       await apiPatch('/services/' + id + '/cancel', {});

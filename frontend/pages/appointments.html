@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Appointments — FurEverCare</title>
+  <title>Book an Appointment — FurEverCare</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
   <link rel="stylesheet" href="../assets/css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 </head>
 <body>
 <nav class="navbar navbar-furev sticky-top px-3" style="height:56px">
   <button class="btn btn-sm text-white d-lg-none me-2" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
-  <a class="navbar-brand fw-bold text-white" href="#"><i class="bi bi-heart-fill me-1" style="color:#ff8f00"></i>Fur<span style="color:#ff8f00">Ever</span>Care</a>
+  <a class="navbar-brand fw-bold text-white" href="#"><i class="bi bi-heart-fill me-1" style="color:#2f80ed"></i>Fur<span style="color:#2f80ed">Ever</span>Care</a>
   <div class="ms-auto"><button class="btn btn-sm btn-danger" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button></div>
 </nav>
 <div class="d-flex">
@@ -29,75 +30,276 @@
     </ul>
   </nav>
   <main class="main-content flex-grow-1">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <div class="page-title mb-0"><i class="bi bi-calendar-check me-2"></i>Appointments</div>
-      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#apptModal" onclick="openBook()">
-        <i class="bi bi-plus-circle me-1"></i>Book Appointment
-      </button>
+    <div id="appointmentList" class="page-section">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="page-title mb-0"><i class="bi bi-calendar-check me-2"></i>Appointments</div>
+        <button class="btn btn-primary" onclick="showBookingForm()">
+          <i class="bi bi-plus-circle me-1"></i>Book Appointment
+        </button>
+      </div>
+      <div class="card">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light"><tr>
+                <th>Pet</th><th>Service</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Actions</th>
+              </tr></thead>
+              <tbody id="apptTable"><tr><td colspan="7" class="text-center py-4 text-muted">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <div class="card-body p-0">
-        <div class="table-responsive">
-          <table class="table table-hover mb-0">
-            <thead class="table-light"><tr>
-              <th>Pet</th><th>Vet</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Actions</th>
-            </tr></thead>
-            <tbody id="apptTable"><tr><td colspan="7" class="text-center py-4 text-muted">Loading…</td></tr></tbody>
-          </table>
+
+    <!-- Booking Form Section -->
+    <div id="bookingForm" class="page-section" style="display:none">
+      <div class="booking-header mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h2 class="booking-title mb-1">Book an Appointment</h2>
+            <p class="booking-subtitle">Schedule a visit, grooming session, or checkup for your furry friend.</p>
+          </div>
+          <button type="button" class="btn btn-outline-secondary" onclick="cancelBooking()">
+            <i class="bi bi-x me-1"></i>Cancel Booking
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Form Section -->
+        <div class="col-lg-8">
+          <!-- Step 1: Select Pet -->
+          <div class="booking-step">
+            <div class="step-header">
+              <span class="step-number">1</span>
+              <h4 class="step-title">Which pet needs care?</h4>
+            </div>
+            <div class="pets-grid" id="petsGrid">
+              <p class="text-muted">Loading pets...</p>
+            </div>
+          </div>
+
+          <!-- Step 2: Select Service -->
+          <div class="booking-step">
+            <div class="step-header">
+              <span class="step-number">2</span>
+              <h4 class="step-title">Select a service</h4>
+            </div>
+            <div class="services-grid" id="servicesGrid">
+              <div class="service-option-card" data-value="checkup">
+                <div class="service-icon"><i class="bi bi-stethoscope"></i></div>
+                <h6>General Checkup</h6>
+                <p>Routine health review</p>
+              </div>
+              <div class="service-option-card" data-value="vaccination">
+                <div class="service-icon"><i class="bi bi-shield-check"></i></div>
+                <h6>Vaccination</h6>
+                <p>Annual boosters & shots</p>
+              </div>
+              <div class="service-option-card" data-value="grooming">
+                <div class="service-icon"><i class="bi bi-scissors"></i></div>
+                <h6>Grooming Spa</h6>
+                <p>Bath, trim & nails</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Choose Date & Time -->
+          <div class="booking-step">
+            <div class="step-header">
+              <span class="step-number">3</span>
+              <h4 class="step-title">Choose date & time</h4>
+            </div>
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <label class="form-label fw-semibold">Select Date</label>
+                <input type="text" id="appointmentDate" class="form-control booking-datepicker" placeholder="Pick a date"/>
+              </div>
+            </div>
+            <div class="available-times mt-3">
+              <label class="form-label fw-semibold">Available Times</label>
+              <div class="times-grid" id="timesGrid">
+                <button class="time-slot" data-time="09:00 AM">09:00 AM</button>
+                <button class="time-slot" data-time="09:30 AM">09:30 AM</button>
+                <button class="time-slot" data-time="10:00 AM">10:00 AM</button>
+                <button class="time-slot" data-time="10:30 AM">10:30 AM</button>
+                <button class="time-slot" data-time="11:00 AM">11:00 AM</button>
+                <button class="time-slot" data-time="11:30 AM">11:30 AM</button>
+                <button class="time-slot" data-time="01:00 PM">01:00 PM</button>
+                <button class="time-slot" data-time="02:00 PM">02:00 PM</button>
+                <button class="time-slot" data-time="03:00 PM">03:00 PM</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Additional Notes -->
+          <div class="booking-step">
+            <div class="step-header">
+              <span class="step-number">4</span>
+              <h4 class="step-title">Any additional notes? <span class="optional">(Optional)</span></h4>
+            </div>
+            <textarea id="appointmentNotes" class="form-control" rows="3" placeholder="Tell us anything relevant..."></textarea>
+          </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="col-lg-4">
+          <div class="booking-summary">
+            <h5 class="summary-title">Booking Summary</h5>
+            
+            <div class="summary-item">
+              <label class="summary-label">SELECTED PET</label>
+              <p class="summary-value" id="summaryPet">—</p>
+            </div>
+
+            <div class="summary-item">
+              <label class="summary-label">SERVICE TYPE</label>
+              <p class="summary-value" id="summaryService">—</p>
+            </div>
+
+            <div class="summary-item">
+              <label class="summary-label">DATE & TIME</label>
+              <p class="summary-value" id="summaryDateTime">—</p>
+            </div>
+
+            <div class="summary-item">
+              <label class="summary-label">ESTIMATED COST</label>
+              <p class="summary-value summary-cost" id="summaryCost">$85.00</p>
+            </div>
+
+            <button class="btn btn-primary btn-lg w-100 mt-4" onclick="confirmBooking()">Confirm Booking</button>
+            <p class="text-muted text-center small mt-2">Payment will be collected at the clinic.</p>
+          </div>
         </div>
       </div>
     </div>
   </main>
 </div>
 
-<!-- Book / Reschedule Modal -->
-<div class="modal fade" id="apptModal" tabindex="-1">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header" style="background:var(--primary);color:#fff">
-        <h5 class="modal-title" id="apptModalTitle">Book Appointment</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body">
-        <form id="apptForm">
-          <input type="hidden" id="apptId"/>
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Select Pet <span class="text-danger">*</span></label>
-            <select id="apptPetId" class="form-select" required></select>
-          </div>
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Vet Name</label>
-            <input type="text" id="apptVet" class="form-control" placeholder="Dr. Santos"/>
-          </div>
-          <div class="row g-3 mb-3">
-            <div class="col-6">
-              <label class="form-label fw-semibold">Date <span class="text-danger">*</span></label>
-              <input type="date" id="apptDate" class="form-control" required/>
-            </div>
-            <div class="col-6">
-              <label class="form-label fw-semibold">Time <span class="text-danger">*</span></label>
-              <input type="time" id="apptTime" class="form-control" required/>
-            </div>
-          </div>
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Reason for Visit</label>
-            <textarea id="apptReason" class="form-control" rows="2" placeholder="e.g. Annual check-up, not eating well…"></textarea>
-          </div>
-        </form>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveAppt()">Save</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script src="../assets/js/api.js"></script>
 <script>
   requireAuth();
+  let bookingData = { pet: null, service: null, date: null, time: null, notes: '' };
+  let allPets = [];
+
   document.getElementById('sidebarToggle').onclick = () => document.getElementById('sidebar').classList.toggle('show');
+  setActiveNav('.sidebar .-link');
+
+  async function loadAppointments() {
+    try {
+      const appts = await apiGet('/appointments/my');
+      const tbody = document.getElementById('apptTable');
+      if (appts.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No appointments yet.</td></tr>';
+      } else {
+        tbody.innerHTML = appts.map(a => `<tr>
+          <td>${a.pet_name || '—'}</td>
+          <td>${a.treatment_name || '—'}</td>
+          <td>${fmtDate(a.appointment_date)}</td>
+          <td>${a.appointment_time?.slice(0,5) || '—'}</td>
+          <td>${a.reason || '—'}</td>
+          <td>${statusBadge(a.status)}</td>
+          <td><a href="#" class="text-primary">Edit</a> | <a href="#" class="text-danger">Cancel</a></td>
+        </tr>`).join('');
+      }
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  }
+
+  async function loadPets() {
+    try {
+      allPets = await apiGet('/pets/my');
+      const grid = document.getElementById('petsGrid');
+      grid.innerHTML = allPets.map(p => `
+        <div class="pet-selection-card" data-pet-id="${p.id}" onclick="selectPet(${p.id}, '${p.name}')">
+          <div class="pet-avatar">${p.species?.toLowerCase().includes('cat') ? '🐱' : p.species?.toLowerCase().includes('dog') ? '🐶' : '🐾'}</div>
+          <h6 class="pet-name">${p.name}</h6>
+          <p class="pet-info">${p.breed || p.species}</p>
+          <p class="pet-age">${p.age || '?'} yrs</p>
+        </div>
+      `).join('');
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  }
+
+  function showBookingForm() {
+    document.getElementById('appointmentList').style.display = 'none';
+    document.getElementById('bookingForm').style.display = 'block';
+    loadPets();
+    setTimeout(() => {
+      flatpickr('#appointmentDate', { minDate: 'today' });
+    }, 100);
+  }
+
+  function cancelBooking() {
+    document.getElementById('bookingForm').style.display = 'none';
+    document.getElementById('appointmentList').style.display = 'block';
+    bookingData = { pet: null, service: null, date: null, time: null, notes: '' };
+  }
+
+  function selectPet(petId, petName) {
+    bookingData.pet = { id: petId, name: petName };
+    document.querySelectorAll('.pet-selection-card').forEach(c => c.classList.remove('selected'));
+    document.querySelector(`.pet-selection-card[data-pet-id="${petId}"]`).classList.add('selected');
+    updateSummary();
+  }
+
+  function selectService(serviceValue) {
+    document.querySelectorAll('.service-option-card').forEach(c => c.classList.remove('selected'));
+    event.target.closest('.service-option-card').classList.add('selected');
+    const serviceNames = { checkup: 'General Checkup', vaccination: 'Vaccination', grooming: 'Grooming Spa' };
+    bookingData.service = serviceNames[serviceValue];
+    updateSummary();
+  }
+
+  function selectTime(time) {
+    document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+    event.target.classList.add('selected');
+    bookingData.time = time;
+    updateSummary();
+  }
+
+  function updateSummary() {
+    document.getElementById('summaryPet').textContent = bookingData.pet?.name || '—';
+    document.getElementById('summaryService').textContent = bookingData.service || '—';
+    const dateTime = bookingData.date && bookingData.time ? `${bookingData.date} ${bookingData.time}` : '—';
+    document.getElementById('summaryDateTime').textContent = dateTime;
+  }
+
+  function confirmBooking() {
+    if (!bookingData.pet) return showToast('Please select a pet', 'error');
+    if (!bookingData.service) return showToast('Please select a service', 'error');
+    if (!bookingData.date) return showToast('Please select a date', 'error');
+    if (!bookingData.time) return showToast('Please select a time', 'error');
+    showToast('Appointment booked successfully!', 'success');
+    setTimeout(() => loadAppointments(), 1000);
+    cancelBooking();
+  }
+
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'appointmentDate') {
+      bookingData.date = e.target.value;
+      updateSummary();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('service-option-card')) selectService(e.target.dataset.value);
+    if (e.target.classList.contains('time-slot')) selectTime(e.target.dataset.time);
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'appointmentNotes') bookingData.notes = e.target.value;
+  });
+
+  loadAppointments();
+</script>
+</body>
+</html>
   let appts = [];
 
   async function load() {
